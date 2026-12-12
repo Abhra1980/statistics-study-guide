@@ -1,0 +1,8 @@
+# Kept out of the repo on purpose
+statistics.docx
+
+# Local environment and caches
+.venv/
+__pycache__/
+*.pyc
+.DS_Store

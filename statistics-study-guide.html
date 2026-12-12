@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistics study guide</title>
+<meta name="claude:search" content="A long illustrated study guide to beginner statistics in plain language. Readers scroll through lessons on data types, averages, spread, the bell curve, z-scores, probability, hypothesis tests, z, t and chi-square tests, correlation and common distributions, each with a diagram and worked example. Ends with a test chooser, formula cheat sheet and self-test questions, like revision notes or a textbook summary.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: patient, plain words, every term explained once, the lecture's own examples
+   IDEA a revision workbook: each lesson is a page of notes with its drawing pinned beside it
+   PICTURE measurements piling up as dots into the bell curve, brackets for 68 / 95 / 99.7%
+   COLOUR white ground, sky #4fb3e8 field, ink #10223a, orange #ff7a1a for answers and outliers; night #0b1726
+   TYPE Outfit 600 display + Inter text
+   LAYOUT sky band with title over a full-width dot curve; link row; lessons as text left, drawing right; stacked under 900px */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mut:light-dark(#4b5d73,#9db0c6);--line:light-dark(#d5e1eb,#22394f);--panel:light-dark(#f2f8fc,#0f2135);--sky:#4fb3e8;--skyd:light-dark(#1f86c2,#6cc3f0);--skyt:light-dark(#cbe8f8,#1a4566);--skyt2:light-dark(#e8f5fc,#102a42);--or:light-dark(#ff7a1a,#ff8a3d);--ori:light-dark(#b84a00,#ffa060);--ort:light-dark(#ffeadb,#3e2510);--band:light-dark(#4fb3e8,#0f3352);--bandink:light-dark(#08203a,#eaf4fb);--red:light-dark(#d1242f,#ff6b6b);--grn:light-dark(#1f8a47,#4cc27a);--e1:light-dark(#4fb3e8,#2a6f9e);--e2:light-dark(#a6d8f3,#1d5480);--e3:light-dark(#d6eefa,#163f61)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.6vw,58px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:clamp(23px,2.6vw,28px);margin-bottom:14px}
+h4{font-size:19px;letter-spacing:-.01em}
+p{margin:0 0 14px}
+ul,ol{margin:0 0 14px;padding-left:22px}
+li{margin-bottom:6px}
+a{color:var(--skyd)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.hero{background:var(--band);color:var(--bandink);padding-bottom:20px}
+.hero .lead{font-size:clamp(18px,1.7vw,21px);max-width:62ch;margin:16px 0 4px}
+.hero figure{margin:8px 0 0}
+.hero figcaption{max-width:78ch;font-size:15px;margin-top:4px}
+.hero svg{--halo:var(--band)}
+.fig{position:relative;height:300px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.toc{background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .wrap{display:flex;gap:2px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:thin}
+.toc a{flex:none;padding:10px 12px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
+.toc a:hover{background:var(--skyt2)}
+.toc a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--skyd);outline-offset:2px}
+@media(min-width:900px){.toc{position:sticky;top:0;z-index:5}}
+.phead{background:var(--skyt2);padding:clamp(30px,4vw,52px) max(5vw,16px) clamp(22px,3vw,34px)}
+.phead p{max-width:68ch;margin:12px 0 0;font-size:18px}
+.lessons{padding:0 max(5vw,16px)}
+.lesson{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-block:clamp(32px,4vw,52px);border-top:1px solid var(--line)}
+.lesson:first-child{border-top:0}
+.lesson.solo{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.lesson{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){.pic{position:sticky;top:76px}}
+.pic{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;--halo:var(--panel)}
+.pic .fig+.fig{margin-top:14px}
+.pic figcaption{font-size:15px;color:var(--mut);margin-top:10px}
+.ex{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:16px 0}
+.ex>b:first-child{display:block;font-family:Outfit,Inter,sans-serif;font-size:18px;margin-bottom:6px}
+.ex p:last-child,.ex ul:last-child,.ex ol:last-child{margin-bottom:0}
+.key{background:var(--ort);border-radius:12px;padding:12px 16px;margin:16px 0}
+.fm{display:block;background:var(--skyt2);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:18px;overflow-x:auto;white-space:nowrap}
+.xb{text-decoration:overline}
+.o{color:var(--ori);font-weight:600}
+.nw{white-space:nowrap}
+.tw{overflow-x:auto;margin:8px 0 14px}
+table.t{border-collapse:collapse;width:100%;font-size:16px}
+.t th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:8px 10px 6px;vertical-align:bottom}
+.t td{border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top}
+.t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.t .c{text-align:center}
+.code{margin:14px 0}
+.code .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.code .bar span{font-weight:600;font-size:15px}
+.code button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.code button:hover{background:var(--skyt2)}
+.code pre{margin:0;background:light-dark(#0f2135,#060e1a);color:#e6eef7;border-radius:12px;padding:16px;overflow-x:auto;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:800px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.map{display:grid;gap:16px}
+.mroot{background:var(--band);color:var(--bandink);border-radius:12px;padding:14px 16px;text-align:center;font:600 24px Outfit,Inter,sans-serif}
+.mroot span{display:block;font:500 15px Inter,sans-serif;margin-top:2px}
+.mcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mcol{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative}
+.mcol::before{content:"";position:absolute;top:-17px;left:50%;height:16px;border-left:2px solid var(--ink)}
+.mcol h4{margin-bottom:8px}
+.mcol ul{margin:0;padding-left:18px;font-size:15px}
+.mcol li{margin-bottom:3px}
+.mcol.inf{background:var(--ort)}
+@media(max-width:440px){.mcols{grid-template-columns:minmax(0,1fr)}}
+.tree .node{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;position:relative}
+.tree .node span{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.tree .root{background:var(--band);color:var(--bandink);border:0;text-align:center}
+.tree .root span{color:var(--bandink)}
+.tree .kids{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tree .kids>div>.node::before,.tree .kids .kids .node::before{content:"";position:absolute;top:-17px;left:50%;height:16px;border-left:2px solid var(--ink)}
+.tree .kids .kids{margin-top:16px;gap:8px}
+.tree .leaf{background:var(--skyt2)}
+.tree .cat .node.leaf{margin-top:16px}
+.tree .cat .node.leaf::before{content:"";position:absolute;top:-17px;left:50%;height:16px;border-left:2px solid var(--ink)}
+@media(max-width:480px){.tree .kids .kids{grid-template-columns:minmax(0,1fr);gap:16px}}
+.scales td.c{font-size:18px}
+.yes{color:var(--grn);font-weight:700}
+.no{color:var(--mut)}
+.steps{list-style:none;margin:6px 0 16px;padding:0;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:15px;top:16px;bottom:24px;border-left:4px solid var(--sky)}
+.steps li{position:relative;padding:4px 0 12px 48px;counter-increment:s;margin:0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--bg);border:4px solid var(--sky);display:grid;place-items:center;font-weight:700;font-size:14px}
+.steps li b{display:block}
+.steps li span{color:var(--mut);font-size:15px}
+.eg{border-collapse:separate;border-spacing:6px;width:100%;font-size:15px}
+.eg th{font-weight:600;text-align:left;padding:6px;vertical-align:bottom}
+.eg th span,.eg td span{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.eg td{border-radius:10px;padding:12px;vertical-align:top;font-weight:600}
+.eg .good{background:var(--skyt)}
+.eg .bad{background:var(--ort);color:var(--ori)}
+.eg .bad span{color:var(--ink)}
+.perm .slots{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.perm .slot{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 14px;text-align:center}
+.perm .slot b{display:block;font:700 30px Outfit,Inter,sans-serif}
+.perm .slot span{font-size:13px;color:var(--mut)}
+.perm .slot.ans{background:var(--ort);border-color:transparent}
+.perm .x{font:600 24px Outfit,Inter,sans-serif}
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.orders{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ord{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.chip{flex:1;border-radius:6px;padding:4px 0;text-align:center;font-size:13px;font-weight:600}
+.k1{background:#5b2c8f;color:#fff}.k2{background:#f2c230;color:#231a00}.k3{background:#c23b22;color:#fff}
+.collapse{margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:15px}
+.collapse b{font:700 22px Outfit,Inter,sans-serif;color:var(--ori)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;--halo:var(--panel)}
+.card h4{margin-bottom:4px}
+.card .fig{height:200px;margin:6px 0 10px}
+.card p{font-size:15px;margin:0}
+.chooser{display:grid;gap:0}
+.cq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
+.cq .q{background:var(--bg);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}
+.cq .a{background:var(--ort);border-radius:12px;padding:10px 12px;font-size:15px}
+.cq .a b{display:block;font:600 18px Outfit,Inter,sans-serif;color:var(--ori)}
+.cdown{padding:4px 0 4px 22px;font-size:14px;color:var(--mut);border-left:3px solid var(--ink);margin-left:20px}
+.cend{background:var(--skyt);border-radius:12px;padding:10px 12px;font-size:15px}
+.cend b{font:600 18px Outfit,Inter,sans-serif}
+.cheat{background:var(--band);color:var(--bandink)}
+.cheat .tw{background:var(--bg);color:var(--ink);border-radius:14px;padding:6px 12px}
+details.q{border-bottom:1px solid var(--line)}
+details.q summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none;min-height:44px;display:flex;gap:10px}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary::before{content:"+";flex:none;width:1.2em;color:var(--skyd);font-weight:700;font-size:20px;line-height:1.2}
+details.q[open] summary::before{content:"\2212"}
+details.q div{padding:0 0 14px 1.9em}
+.notes li{margin-bottom:10px}
+footer{padding:28px max(5vw,16px) 40px;color:var(--mut);font-size:15px;border-top:1px solid var(--line)}
+svg text{font:14px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--halo,var(--bg));stroke-width:4px;stroke-linejoin:round}
+svg .m{fill:var(--mut);font-size:13px}
+svg .b{font-weight:600}
+svg .o{fill:var(--ori)}
+svg .nh{stroke:none}
+svg .hr{fill:var(--red)}
+svg .ax{stroke:var(--mut);stroke-width:1}
+svg .gl{stroke:var(--line);stroke-width:1}
+svg .cv{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+svg .cv2{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:6 5}
+svg .cvo{fill:none;stroke:var(--or);stroke-width:2.5}
+svg .sh{fill:var(--skyt)}
+svg .e1{fill:var(--e1)}
+svg .e2{fill:var(--e2)}
+svg .e3{fill:var(--e3)}
+svg .so{fill:var(--or);opacity:.85}
+svg .mk{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+svg .mko{stroke:var(--or);stroke-width:2}
+svg .mks{stroke:var(--skyd);stroke-width:2.5}
+svg .fen{stroke:var(--or);stroke-width:1.5;stroke-dasharray:5 4}
+svg .dev{stroke:var(--or);stroke-width:2.5}
+svg .dk{fill:var(--ink)}
+svg .dsk{fill:var(--skyd)}
+svg .dor{fill:var(--or)}
+svg .dmut{fill:var(--mut);opacity:.55}
+svg .fi{fill:var(--ink)}
+svg .fo{fill:var(--or)}
+svg .bar{fill:var(--skyd)}
+svg .bar2{fill:var(--skyt);stroke:var(--skyd);stroke-width:1}
+svg .bexp{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 3}
+svg .baro{fill:var(--or)}
+svg .pz{fill:var(--skyt2);stroke:var(--skyd);stroke-width:1.5}
+svg .z1{fill:var(--skyt)}
+svg .z2{fill:var(--ort)}
+svg .z3{fill:var(--line)}
+svg .ar{stroke:var(--ink);stroke-width:1.5}
+svg .aro{stroke:var(--or);stroke-width:2}
+svg .box{fill:var(--skyt);stroke:var(--ink);stroke-width:1.5}
+svg .wh{stroke:var(--ink);stroke-width:1.5}
+svg .c0{fill:var(--bg);stroke:var(--line)}
+svg .c1{fill:var(--skyt);stroke:var(--skyd)}
+svg .c2{fill:var(--ort);stroke:var(--or);stroke-width:2.5}
+svg .vq{fill:var(--sky);fill-opacity:.25;stroke:var(--skyd);stroke-width:2}
+svg .vh{fill:var(--red);fill-opacity:.12;stroke:var(--red);stroke-width:2}
+svg .ed{stroke:var(--mut);stroke-width:2}
+svg .edo{stroke:var(--or);stroke-width:3.5}
+svg .mr{fill:#d1242f}
+svg .mg{fill:#1f8a47}
+svg .pad{fill:var(--bg);stroke:var(--mut);stroke-width:1.5}
+svg .pk{fill:#08203a;stroke:none}
+svg .ci{stroke:var(--skyd);stroke-width:3;stroke-linecap:round}
+svg .cio{stroke:var(--or);stroke-width:3;stroke-linecap:round}
+svg .f1{fill:var(--skyd)}
+svg .f2{fill:var(--ink)}
+svg .f3{fill:var(--or)}
+svg .h1{fill:var(--bandink)}
+svg .h2{fill:light-dark(#1b5f8f,#7cc8f2)}
+svg .h3{fill:light-dark(#ffffff,#3f86b8)}
+svg .ho{fill:var(--or)}
+svg .hcv{fill:none;stroke:var(--bandink);stroke-width:2.5}
+svg .hax{stroke:var(--bandink);stroke-width:1.5}
+svg .hl{fill:var(--bandink)}
+@media(prefers-reduced-motion:no-preference){svg .drop{animation:drop .7s cubic-bezier(.2,.7,.3,1) both}}
+@keyframes drop{from{opacity:0;transform:translateY(-36px)}}
+@media(max-width:600px){body{font-size:16px}table.t{font-size:14px}.t th,.t td{padding:6px 5px}.fm{font-size:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="mi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--ink)"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--or)"/></marker>
+</defs></svg>
+
+<header class="band hero">
+ <div class="wrap">
+  <h1>Statistics, in plain language</h1>
+  <p class="lead">A study guide to the 29-chapter statistics course: every idea explained in everyday words, worked through with the lecture's own examples, and drawn as a picture.</p>
+  <figure>
+   <div class="fig" id="hero"><svg role="img" aria-label="Dots stacked into a bell-shaped pile with a smooth curve over them. Brackets mark 68% of the dots within one standard deviation of the mean, 95% within two and 99.7% within three."></svg></div>
+   <figcaption>Each dot is one measurement, such as one person's height. Pile up enough of them and the pile takes the shape of a bell: the normal distribution. Most dots sit near the average (μ). Fewer sit far away, and the rare orange ones beyond three standard deviations (σ) are likely outliers. Most of this course builds on this one picture.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav class="toc" aria-label="Sections"><div class="wrap">
+ <a href="#big-picture">Big picture</a><a href="#describing">Describing data</a><a href="#bell-curve">Bell curve</a><a href="#probability">Probability</a><a href="#testing">Testing ideas</a><a href="#relationships">Relationships</a><a href="#distributions">Distributions</a><a href="#chooser">Which test?</a><a href="#cheat-sheet">Formulas</a><a href="#self-test">Self-test</a><a href="#source-notes">Source notes</a>
+</div></nav>
+
+<main>
+<!-- ============ BIG PICTURE ============ -->
+<section id="big-picture">
+ <div class="phead"><div class="wrap"><h2>The big picture</h2><p>Before any formulas: what statistics is for, its two branches, and where data comes from.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="what">
+  <div class="txt">
+   <h3>Statistics turns piles of data into better decisions</h3>
+   <p><b>Statistics is the science of collecting, organizing and analyzing data.</b> Companies sit on huge amounts of data. Statistics is how they use it to improve products, hit business goals and, most of all, <b>make better decisions</b>.</p>
+   <p><b>Data</b> means facts or pieces of information that can be measured. The IQ scores of a class (55, 75, 65…) are data. So are the ages of the students (30, 25, 24, 23, 27, 28). If you can measure or record it, it's data.</p>
+   <p>The whole subject splits into two branches:</p>
+   <ul>
+    <li><b>Descriptive statistics</b> organizes and summarizes the data you have. <i>Example:</i> a math class of 20 students scored 84, 86, 78, 72, 75, 65, 80, 81, 92, 95, 96, 97… What is the class average? What percentage passed?</li>
+    <li><b>Inferential statistics</b> uses the data you measured to draw conclusions about a bigger group. <i>Example:</i> the college has five math classrooms. Are the marks in <i>this</i> classroom similar to the marks across <i>all</i> math classrooms in the college?</li>
+   </ul>
+   <p class="key"><b>Remember:</b> descriptive = "what does my data look like?" Inferential = "what can my data tell me about everyone else?"</p>
+  </div>
+  <figure class="pic">
+   <div class="map" role="img" aria-label="Statistics splits into descriptive statistics, which summarizes data, and inferential statistics, which draws conclusions beyond it.">
+    <div class="mroot">Statistics<span>collect → organize → analyze → decide</span></div>
+    <div class="mcols">
+     <div class="mcol"><h4>Descriptive: summarize what you have</h4><ul><li>Center: mean, median, mode</li><li>Spread: variance, standard deviation</li><li>Position: percentiles, quartiles</li><li>Shape: histograms, PDF, distributions</li><li>Charts: bar, histogram, box plot</li></ul></div>
+     <div class="mcol inf"><h4>Inferential: conclude beyond your data</h4><ul><li>Population vs sample</li><li>Hypothesis tests and p-values</li><li>Confidence intervals</li><li>z-test, t-test, chi-square, ANOVA</li><li>Correlation between variables</li></ul></div>
+    </div>
+   </div>
+   <figcaption>The course map: everything in this guide hangs off one of these two branches.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="population">
+  <div class="txt">
+   <h3>You rarely measure everyone, so you measure a sample and generalize</h3>
+   <p>After an election in Goa, reporters want an exit poll. They can't ask every voter: some are travelling, some won't answer, and there are far too many. So they ask a smaller group in different regions and use those answers to predict the result.</p>
+   <ul>
+    <li><b>Population</b>: every member of the group you care about (all voters in Goa). Its size is written with a capital <b>N</b>.</li>
+    <li><b>Sample</b>: the smaller group you actually measure (the voters the reporters asked). Its size is written with a small <b>n</b>.</li>
+   </ul>
+   <p>Numbers that describe a population are called <b>parameters</b> and use Greek letters: mean <b>μ</b> ("mu"), standard deviation <b>σ</b> ("sigma"). Numbers worked out from a sample are <b>statistics</b> and use Latin letters: sample mean <b><span class="xb">x</span></b> ("x-bar"), standard deviation <b>s</b>. Inferential statistics is the craft of using the sample's numbers to estimate the population's.</p>
+   <p class="key"><b>Remember:</b> capital N = population, small n = sample. Greek letters describe everyone; Latin letters describe your sample.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="popfig"><svg role="img" aria-label="A large oval of grey dots is the population. Ten orange dots are picked out and shown together in a small circle, the sample. Arrows show picking the sample and using it to estimate the whole."></svg></div>
+   <figcaption>The orange people are the sample. If they were picked fairly, what they say tells you about the whole oval.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="sampling">
+  <div class="txt">
+   <h3>How you pick the sample matters as much as how big it is</h3>
+   <p>A sample only tells the truth about the population if it's picked sensibly. The course covers four ways:</p>
+   <ol>
+    <li><b>Simple random sampling.</b> Every member of the population has an equal chance of being picked, like drawing names from a hat. A good fit for exit polls. (The lecture jokes that Thanos's finger-snap was simple random sampling.)</li>
+    <li><b>Stratified sampling.</b> Split the population into <b>non-overlapping</b> groups (strata, meaning "layers") and sample from each: by gender, by age bands (0–10, 10–20, 20–40, 40–100) or by profession (doctors vs engineers). The groups must not overlap. "Programming language" makes a poor split, because a PHP developer may also know .NET.</li>
+    <li><b>Systematic sampling.</b> Pick every k-th person: stand outside a mall and ask every 8th person who walks past to take a COVID survey.</li>
+    <li><b>Convenience (voluntary response) sampling.</b> Ask whoever is easy to reach or qualified to answer. For example, a survey on data science answered only by people who know data science. Quick and sometimes necessary, but it may not represent everyone.</li>
+   </ol>
+   <div class="ex"><b>Pick by use case</b>
+    <p><b>Testing a new drug:</b> first find out who the drug is for, group people by age, and exclude children (say, only over 15). <b>RBI household survey on running costs:</b> random sampling works; stratified sampling by household type is better; convenience sampling (only women who run the household) is another option. Real projects often combine methods.</p>
+   </div>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="sampfig"><svg role="img" aria-label="Four grids of 30 people. Simple random: six scattered picks. Stratified: three coloured groups with picks from each. Systematic: every fifth person. Convenience: the six people in one easy corner."></svg></div>
+   <figcaption>Thirty people, four ways to choose. Orange dots are the people picked. In the stratified grid, the coloured bands are the non-overlapping groups.</figcaption>
+  </figure>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ DESCRIBING ============ -->
+<section id="describing">
+ <div class="phead"><div class="wrap"><h2>Describing data</h2><p>Descriptive statistics: the kinds of data, how to chart them, and the numbers you'll use most: the center, the spread and the position.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="variables">
+  <div class="txt">
+   <h3>Every column of data is a variable, and its type decides what math is allowed</h3>
+   <p>A <b>variable</b> is a property that can take different values: height (170, 172, 185 cm…), weight (78, 99, 60 kg…). Variables come in two kinds:</p>
+   <ul>
+    <li><b>Quantitative</b>: real numbers you can add, subtract, multiply and average.
+     <ul><li><b>Discrete</b>: whole counts. Number of bank accounts (2, 3, 4, but never 2.5), number of children in a family.</li>
+     <li><b>Continuous</b>: any value on a scale. Height 172.5 cm, weight 99.75 kg, rainfall 1.25 inches.</li></ul></li>
+    <li><b>Qualitative (categorical)</b>: labels or groups, where math makes no sense. Gender, blood group (A+, A−), T-shirt size (S, M, L, XL). You can also turn numbers into categories: IQ 0–10 "low", 10–50 "medium", above 50 "good".</li>
+   </ul>
+   <div class="ex"><b>Quick check from the lecture</b>
+    <div class="tw"><table class="t"><thead><tr><th>Variable</th><th>Type</th></tr></thead><tbody>
+     <tr><td>Gender, marital status</td><td>Categorical</td></tr>
+     <tr><td>River length, song length, blood pressure</td><td>Continuous</td></tr>
+     <tr><td>Population of a state</td><td>Discrete</td></tr>
+     <tr><td>Pin code</td><td>Categorical: numbers used as labels. Averaging pin codes means nothing.</td></tr>
+    </tbody></table></div>
+   </div>
+  </div>
+  <figure class="pic">
+   <div class="tree" role="img" aria-label="Variable splits into quantitative and qualitative. Quantitative splits into discrete and continuous.">
+    <div class="node root">Variable<span>a property that can take different values</span></div>
+    <div class="kids">
+     <div><div class="node">Quantitative<span>numbers you can do math on</span></div>
+      <div class="kids"><div class="node leaf">Discrete<span>whole counts: accounts, children</span></div><div class="node leaf">Continuous<span>any value: 172.5 cm, 1.25 in</span></div></div></div>
+     <div class="cat"><div class="node">Qualitative<span>categories and labels</span></div>
+      <div class="node leaf">Examples<span>gender, blood group, T-shirt size, pin code</span></div></div>
+    </div>
+   </div>
+   <figcaption>Ask two questions: is it a number you can do math on? If yes, can it take in-between values?</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="scales">
+  <div class="txt">
+   <h3>Four measurement scales: nominal, ordinal, interval and ratio</h3>
+   <p>Your data sets will mix all four, and each one allows different analysis. A handy memory aid is <b>NOIR</b>.</p>
+   <ul>
+    <li><b>Nominal</b>: names only, no order. Colours, gender, type of flower.</li>
+    <li><b>Ordinal</b>: the <i>order</i> matters, but the <i>gaps</i> don't. Five students score 100, 96, 85, 57 and 44, giving ranks 1 to 5. Rank 1 beats rank 2 by 4 marks, but rank 3 beats rank 4 by 28 marks. The ranks hide that difference.</li>
+    <li><b>Interval</b>: order and gaps both matter, but there is <b>no true zero</b>. Temperature in °F: 80° is 10° warmer than 70°, but 0°F doesn't mean "no heat", so 80° is not "twice as hot" as 40°. Distance bands (0–60 km on a cab booking) work the same way.</li>
+    <li><b>Ratio</b>: everything interval has, plus a <b>true zero</b>. Weight, height, income, distance. 0 kg means no weight, and 20 kg really is twice 10 kg. (The lecture left ratio as homework; this is the answer.)</li>
+   </ul>
+   <p class="key"><b>Interview question:</b> "What's the difference between nominal and ordinal data?" Ordinal categories have a natural order; nominal ones don't.</p>
+  </div>
+  <figure class="pic">
+   <div class="tw"><table class="t scales"><thead><tr><th>Scale</th><th class="c">Has order?</th><th class="c">Equal gaps?</th><th class="c">True zero?</th></tr></thead><tbody>
+    <tr><td><b>Nominal</b><br><span class="no">flower type</span></td><td class="c no">—</td><td class="c no">—</td><td class="c no">—</td></tr>
+    <tr><td><b>Ordinal</b><br><span class="no">exam rank</span></td><td class="c yes">✓</td><td class="c no">—</td><td class="c no">—</td></tr>
+    <tr><td><b>Interval</b><br><span class="no">°F temperature</span></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c no">—</td></tr>
+    <tr><td><b>Ratio</b><br><span class="no">weight in kg</span></td><td class="c yes">✓</td><td class="c yes">✓</td><td class="c yes">✓</td></tr>
+   </tbody></table></div>
+   <figcaption>Each step down the table adds one property. Only ratio data lets you say "twice as much".</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="charts">
+  <div class="txt">
+   <h3>Count first, then draw: bar charts for categories, histograms for continuous numbers</h3>
+   <p>A <b>frequency table</b> counts how often each value appears. A data set of flowers holds Rose 3 times, Lily 4 times and Sunflower 2 times. The <b>cumulative frequency</b> keeps a running total (3, 7, 9), so the last number is the total count.</p>
+   <ul>
+    <li><b>Bar chart</b>: for categories or discrete values. Bars have gaps because the categories are separate things.</li>
+    <li><b>Histogram</b>: for continuous numbers. Group them into ranges called <b>bins</b> (width 10 here) and count each bin. The ages 10, 12, 14, 18, 24, 26, 30, 35, 36, 37, 40, 41, 42, 43, 50, 51 give counts of 4, 2, 4, 4, 2. Bars touch because the scale is continuous.</li>
+    <li><b>PDF (probability density function)</b>: smooth the histogram into a curve. Software does this with a <b>kernel density estimator (KDE)</b>, which puts a small bump on every data point and adds the bumps up.</li>
+   </ul>
+   <p class="key"><b>Remember:</b> bar = categories, histogram = continuous numbers, PDF = a smoothed histogram. All three are descriptive statistics, because they summarize the data.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="barfig"><svg role="img" aria-label="Left: a bar chart of rose 3, lily 4, sunflower 2 with gaps between bars. Right: a histogram of ages in bins of ten with counts 4, 2, 4, 4, 2, bars touching, and an orange smooth curve over it."></svg></div>
+   <figcaption>Same idea, two kinds of data. The orange curve on the histogram is its PDF: the histogram with the corners sanded off.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="center">
+  <div class="txt">
+   <h3>Mean, median and mode: three ways to find the middle</h3>
+   <p>A <b>measure of central tendency</b> is one number that marks the center of the data.</p>
+   <p><b>Mean</b> (average): add everything up and divide by how many there are. For 1, 1, 2, 2, 3, 3, 4, 5, 5, 6 the sum is 32, so the mean is 32 ÷ 10 = <b>3.2</b>.</p>
+   <span class="fm">population: μ = Σx ÷ N &nbsp;&nbsp;&nbsp; sample: <span class="xb">x</span> = Σx ÷ n</span>
+   <p>Σ ("sigma") just means "add them all up". The arithmetic is the same; only the symbols differ.</p>
+   <p><b>The outlier problem:</b> add one strange value, 100. Now the mean is (32 + 100) ÷ 11 = <span class="o">12</span>. One odd value dragged the "middle" from 3.2 to 12.</p>
+   <p><b>Median</b>: sort the numbers and take the middle one. With 100 added there are 11 values, and the 6th is <b>3</b>. Add a second outlier, 112, and there are 12 values. The median becomes the average of the 6th and 7th: (3 + 4) ÷ 2 = <b>3.5</b>. It hardly moves, which is why the median is called <b>robust to outliers</b>.</p>
+   <p><b>Mode</b>: the most frequent value. In 1, 2, 3, 4, 5, 6, 6, 6, 7, 8 the mode is <b>6</b>. It is the only one of the three that works for categories. If 10% of the flower types in a data set are missing, fill them with the most common flower.</p>
+   <div class="ex"><b>Which one should I use?</b>
+    <ul><li>Missing ages of students in one class (a narrow range): the <b>mean</b> is fine.</li><li>Data with outliers, like incomes or ages of the whole world: the <b>median</b>.</li><li>Categories: the <b>mode</b>.</li></ul>
+   </div>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="mmfig"><svg role="img" aria-label="Two number lines of stacked dots. Before: mean 3.2 and median 3 sit together. After adding an outlier at 100, the mean triangle jumps to 12 while the median line stays at 3."></svg></div>
+   <figcaption>Think of the mean as the balance point of a see-saw. A heavy weight far out at 100 tips it way over to 12; the median (blue line) stays where most of the data is.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="spread">
+  <div class="txt">
+   <h3>Variance and standard deviation measure how spread out the data is</h3>
+   <p>Two data sets can share a mean and still look nothing alike. <b>1, 1, 2, 2, 4</b> and <b>2, 2, 2, 2, 2</b> both average 2. <b>Dispersion</b> (spread) is what tells them apart.</p>
+   <p><b>Variance</b> is the average <i>squared</i> distance from the mean. Find the mean, subtract it from every value, square the results so minus signs don't cancel out, then average them.</p>
+   <span class="fm">population: σ² = Σ(x − μ)² ÷ N &nbsp;&nbsp;&nbsp; sample: s² = Σ(x − <span class="xb">x</span>)² ÷ (n − 1)</span>
+   <div class="ex"><b>Worked example: 1, 2, 2, 3, 4, 5</b>
+    <p>Mean μ = 17 ÷ 6 = 2.83</p>
+    <div class="tw"><table class="t"><thead><tr><th class="n">x</th><th class="n">x − μ</th><th class="n">(x − μ)²</th></tr></thead><tbody>
+     <tr><td class="n">1</td><td class="n">−1.83</td><td class="n">3.36</td></tr>
+     <tr><td class="n">2</td><td class="n">−0.83</td><td class="n">0.69</td></tr>
+     <tr><td class="n">2</td><td class="n">−0.83</td><td class="n">0.69</td></tr>
+     <tr><td class="n">3</td><td class="n">0.17</td><td class="n">0.03</td></tr>
+     <tr><td class="n">4</td><td class="n">1.17</td><td class="n">1.36</td></tr>
+     <tr><td class="n">5</td><td class="n">2.17</td><td class="n">4.69</td></tr>
+     <tr><td><b>Sum</b></td><td></td><td class="n"><b>10.83</b></td></tr>
+    </tbody></table></div>
+    <p>Population variance = 10.83 ÷ 6 ≈ <b>1.81</b>. Standard deviation = √1.806 ≈ <b>1.34</b>.</p>
+   </div>
+   <p><b>Standard deviation (SD)</b> is the square root of variance, which puts it back in the data's own units. Read it as "how far a typical value sits from the mean". One SD either side of 2.83 covers 1.49 to 4.18; two SDs cover 0.15 to 5.52. The value 5 sits (5 − 2.83) ÷ 1.34 ≈ 1.6 standard deviations above the mean.</p>
+   <p><b>Why divide by n − 1 for a sample?</b> (This is a favourite interview question; the fix is called <b>Bessel's correction</b>, or <b>degrees of freedom</b>.) A sample's values huddle closer to their <i>own</i> average than to the true population average, so dividing by n slightly underestimates the spread. Dividing by n − 1 nudges the answer up to compensate. Treat the six values above as a sample and you get 10.83 ÷ 5 = 2.17.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="varfig"><svg role="img" aria-label="Data set A has dots spread from 1 to 4 with orange lines showing their distances from the mean of 2, variance 1.2. Data set B has all five dots stacked at 2, variance 0. Below, a narrow tall bell curve and a wide flat bell curve share the same center."></svg></div>
+   <figcaption>Orange lines are the distances from the mean. Square them, average them, and you have the variance. Below: a small σ makes a tall, narrow bell; a large σ makes a flat, wide one.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="percentiles">
+  <div class="txt">
+   <h3>A percentile tells you what share of the data sits below a value</h3>
+   <p><b>Percentage</b> is a part of a total: in 1, 2, 3, 4, 5 the odd numbers are 3 ÷ 5 = 60%. A <b>percentile</b> is a <i>position</i>: the value below which a certain percentage of the data lies. Exam results (CAT, GATE, GMAT, SAT) are reported this way, and so is a YouTube channel's rank on Social Blade ("96.1 percentile").</p>
+   <p>Data (20 values, sorted): 2, 2, 3, 4, 5, 5, 6, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 11, 11, 12</p>
+   <span class="fm">percentile rank of x = (number of values below x) ÷ n × 100</span>
+   <p>Percentile rank of <b>10</b>: 16 values are below it, so 16 ÷ 20 × 100 = <b>80th percentile</b>. In words, 80% of the data is less than 10. For <b>11</b>: 17 ÷ 20 × 100 = <b>85th</b>.</p>
+   <p><b>The other way round:</b> which value sits at a given percentile?</p>
+   <span class="fm">position = P ÷ 100 × (n + 1)</span>
+   <p>25th percentile: 25 ÷ 100 × 21 = 5.25. That's a <i>position</i>, not the answer. It falls between the 5th and 6th values (5 and 5), so the value is <b>5</b>. 75th percentile: 15.75, between the 15th and 16th values (9 and 9), so <b>9</b>. When the two neighbours differ, take the value partway between them.</p>
+   <p><b>Quartiles</b> are three special percentiles: Q1 = 25th, Q2 = 50th (the median), Q3 = 75th.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="pctfig"><svg role="img" aria-label="Twenty boxes holding the sorted values. The sixteen values below 10 are shaded blue and the box holding 10 is outlined in orange. Markers show position 5.25 gives the 25th percentile, 5, and position 15.75 gives the 75th percentile, 9."></svg></div>
+   <figcaption>Blue boxes are the 16 values below 10, so 10 sits at the 80th percentile. The orange markers show where positions 5.25 and 15.75 land.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="boxplot">
+  <div class="txt">
+   <h3>The five-number summary and the box plot show the middle half and flag outliers</h3>
+   <p>The <b>five-number summary</b> is: minimum, Q1, median, Q3, maximum. Add one more idea, the <b>interquartile range</b> (IQR = Q3 − Q1, the spread of the middle 50%), and you have a fence for catching outliers:</p>
+   <span class="fm">lower fence = Q1 − 1.5 × IQR &nbsp;&nbsp;&nbsp; upper fence = Q3 + 1.5 × IQR</span>
+   <p>Anything outside the fences is treated as an outlier.</p>
+   <div class="ex"><b>Worked example</b>
+    <p>Data: 1, 2, 2, 3, 3, 4, 5, 5, 5, 6, 6, 6, 6, 7, 8, 8, 9, 27</p>
+    <ol><li>Q1 = 3 and Q3 ≈ 7 (the exact formula gives 7.25; the lecture rounds to keep the sums simple, and the answer doesn't change).</li>
+    <li>IQR = 7 − 3 = 4, and 1.5 × IQR = 6.</li>
+    <li>Lower fence = 3 − 6 = −3. Upper fence = 7 + 6 = 13.</li>
+    <li><span class="o">27 is above 13, so it's an outlier.</span> (A value like −50 would be an outlier on the low side.)</li>
+    <li>After removing it, the five-number summary is: min 1, Q1 3, median 5, Q3 7, max 9.</li></ol>
+   </div>
+   <p>To draw the <b>box plot</b>, make a box from Q1 to Q3 with a line at the median, run "whiskers" out to the min and max, and plot outliers as separate dots.</p>
+   <p class="key"><b>Interview question:</b> "What is a box plot used for?" Seeing the spread at a glance and spotting outliers.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="boxfig"><svg role="img" aria-label="Dots of the data above a box plot. The box runs from Q1 3 to Q3 7 with the median at 5, whiskers reach 1 and 9. Dashed orange fences at −3 and 13. The value 27 sits beyond the upper fence as an orange outlier dot."></svg></div>
+   <figcaption>The dashed orange lines are the fences. Everything inside belongs; 27 lands far outside and gets its own dot.</figcaption>
+  </figure>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ BELL CURVE ============ -->
+<section id="bell-curve">
+ <div class="phead"><div class="wrap"><h2>The bell curve</h2><p>The normal distribution shows up everywhere. Once you know it, z-scores, standardization and the z-table follow naturally.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="normal">
+  <div class="txt">
+   <h3>The normal (Gaussian) distribution is a symmetric bell with a 68–95–99.7 rule</h3>
+   <p>A <b>distribution</b> is simply how your data's values are spread out across their range: what a histogram or PDF shows you. The most important one is the <b>normal</b> or <b>Gaussian</b> distribution:</p>
+   <ul>
+    <li>It is bell-shaped and perfectly <b>symmetric</b>: the left half mirrors the right half.</li>
+    <li>The <b>mean, median and mode are all at the center</b>.</li>
+    <li>The <b>empirical rule</b> (68–95–99.7): about <b>68%</b> of the data lies within 1 standard deviation of the mean, about <b>95%</b> within 2, and about <b>99.7%</b> within 3. If you have 100 data points, roughly 68 of them sit within one SD.</li>
+   </ul>
+   <p>Real examples, confirmed by domain experts who measured them (doctors, for instance): <b>height</b>, <b>weight</b>, and the <b>sepal width</b> of flowers in the famous iris data set.</p>
+   <p>Positions on the curve are written as the mean plus or minus some number of SDs: μ − σ, μ + 2σ and so on.</p>
+   <p class="key"><b>Remember:</b> 68–95–99.7. If data is normal, almost nothing lies beyond 3 standard deviations.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="empfig"><svg role="img" aria-label="A bell curve split into slices: 34.1% on each side of the mean within one standard deviation, 13.6% between one and two, 2.1% between two and three, and 0.1% beyond three on each side."></svg></div>
+   <figcaption>Add the two middle slices and you get 68%. Add the next pair and you reach 95%; the next pair brings it to 99.7%.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="zscore">
+  <div class="txt">
+   <h3>A z-score says how many standard deviations a value is from the mean</h3>
+   <span class="fm">z = (x − μ) ÷ σ</span>
+   <p>A positive z means above the mean; a negative z means below it. With mean 4 and SD 1:</p>
+   <ul><li>4.75 → z = (4.75 − 4) ÷ 1 = <b>0.75</b> (three quarters of an SD above)</li><li>3.75 → z = <b>−0.25</b> (a quarter of an SD below)</li></ul>
+   <p>The real power: z-scores let you <b>compare values measured on different scales</b>.</p>
+   <div class="ex"><b>Worked example: cricket</b>
+    <p>In the 2021 series the average team score was 250 (SD 10) and India's final-match score was 240. In the 2020 series the average was 260 (SD 12) and the final score was 245. Which performance was better?</p>
+    <p>2021: z = (240 − 250) ÷ 10 = <b>−1</b>. 2020: z = (245 − 260) ÷ 12 = <b>−1.25</b>.</p>
+    <p>245 looks bigger than 240, but relative to its own series it sits further below normal. <b>The 2021 performance was better.</b> The SD also tells a story: a smaller SD means scores in that series stayed close together, perhaps because of the pitch.</p>
+   </div>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="zrfig"><svg role="img" aria-label="Two rulers, one for 2021 scores centered on 250 and one for 2020 scores centered on 260, aligned by standard deviation. 240 lines up with z equals minus 1 and 245 with z equals minus 1.25 on a shared z-score ruler."></svg></div>
+   <figcaption>Two different rulers, lined up by standard deviation. Dropping each score onto the shared z ruler shows 2021's 240 was closer to normal.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="scaling">
+  <div class="txt">
+   <h3>Standardization rescales data to mean 0 and SD 1; normalization squeezes it into a range</h3>
+   <p>Apply the z-score to <i>every</i> value and something neat happens. The values 1, 2, 3, 4, 5, 6, 7 (mean 4, SD 1) become −3, −2, −1, 0, 1, 2, 3. The new data has <b>mean 0 and SD 1</b>. A normal distribution transformed like this is called the <b>standard normal distribution</b>.</p>
+   <p><b>Why machine learning cares:</b> a data set might hold age (years), salary (rupees) and weight (kg). Salary's big numbers would swamp the others. <b>Standardization</b> applies the z-score to each column so every feature is on the same footing. In Python this is the StandardScaler.</p>
+   <p><b>Normalization</b> instead squeezes values into a range you choose, usually 0 to 1 (or −1 to 1). The <b>min-max scaler</b> does it:</p>
+   <span class="fm">x<sub>new</sub> = (x − min) ÷ (max − min)</span>
+   <p>Deep learning uses normalization on images: every pixel runs from 0 to 255, so dividing by 255 puts all pixels between 0 and 1 before training a CNN.</p>
+   <p class="key"><b>Remember:</b> standardization → mean 0, SD 1 (uses mean and SD). Normalization → a fixed range (uses min and max).</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="stdfig"><svg role="img" aria-label="Three panels. Raw: age, salary and weight each on their own scale with different units. Standardized: all three features centered on zero on a shared axis from minus two to two. Normalized: all three squeezed between zero and one."></svg></div>
+   <figcaption>Same four people, three views. After scaling, age, salary and weight finally share one axis.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="ztable">
+  <div class="txt">
+   <h3>The z-table turns a z-score into a percentage of the data</h3>
+   <p>The total area under the bell curve is 1, or 100% of the data, so <b>area = share of the data</b>. A <b>z-table</b> lists the area to the <b>left</b> of each z-score. Some tables list other areas, so always check the little picture printed on top of the table.</p>
+   <div class="ex"><b>Interview question 1</b>
+    <p>Scores have mean 4 and SD 1. What percentage are above 4.25?</p>
+    <p>z = (4.25 − 4) ÷ 1 = 0.25. The z-table says 0.5987 of the area lies to the left. So the area to the right is 1 − 0.5987 = <b>0.4013, about 40%</b>.</p>
+   </div>
+   <div class="ex"><b>Interview question 2</b>
+    <p>India's average IQ is 100 with an SD of 15. What percentage of people have an IQ below 85?</p>
+    <p>z = (85 − 100) ÷ 15 = −1. Area left of −1 = <b>0.1587, about 15.9%</b>. Because the curve is symmetric you can also read it as 1 − 0.8413, the area right of +1.</p>
+   </div>
+   <p><b>Two numbers worth memorizing:</b> z = <b>1.96</b> leaves 2.5% in each tail (95% in the middle), and z = <b>1.645</b> leaves 5% in one tail.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="ztfig"><svg role="img" aria-label="Left: a bell curve with mean 4, shaded orange above 4.25, labelled 40.1% above. Right: an IQ bell curve with mean 100, shaded orange below 85, labelled 15.9% below."></svg></div>
+   <figcaption>The orange area is the answer in each question. The z-table is just a lookup for the size of that area.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="outliers">
+  <div class="txt">
+   <h3>Two ways to catch outliers in code: beyond 3 standard deviations, or outside the IQR fences</h3>
+   <p><b>The z-score method</b> works when data is roughly normal. Values more than 3 SDs from the mean (|z| &gt; 3) happen only about 3 times in 1,000, so treat them as suspects.</p>
+   <p><b>The IQR method</b> works whatever the shape: sort, find Q1 and Q3, compute the IQR and the fences, and flag anything outside. In the lecture's sample data the fences came out at 7.5 and 19.5, and a seaborn box plot showed the same outliers as the z-score method.</p>
+   <div class="code"><div class="bar"><span>Python: two outlier detectors</span><button type="button">Copy</button></div><pre>import numpy as np
+
+def detect_outliers(data, threshold=3):
+    """z-score method: flag points more than 3 SDs from the mean."""
+    mean, std = np.mean(data), np.std(data)
+    return [x for x in data if abs((x - mean) / std) &gt; threshold]
+
+def iqr_fences(data):
+    """IQR method: anything outside the fences is an outlier."""
+    q1, q3 = np.percentile(sorted(data), [25, 75])
+    iqr = q3 - q1
+    return q1 - 1.5 * iqr, q3 + 1.5 * iqr
+
+data = [11, 10, 12, 14, 12, 15, 14, 13, 15, 102, 12, 14, 17, 19, 107,
+        10, 13, 12, 14, 12, 108, 12, 11, 14, 13, 15, 10, 15, 12, 10, 14, 13, 15, 10]
+print(detect_outliers(data))   # [102, 107, 108]
+print(iqr_fences(data))        # (7.5, 19.5)</pre></div>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="outfig"><svg role="img" aria-label="A bell curve with the region beyond plus and minus three standard deviations shaded orange and labelled outliers, with a few orange dots on the axis out in the tails."></svg></div>
+   <figcaption>Inside ±3σ sits 99.7% of normal data. Points out in the orange tails are the ones the z-score method flags.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson solo" id="python1">
+  <div class="txt">
+   <h3>Try the descriptive tools in Python</h3>
+   <p>The lecture works through these in Google Colab with the <b>tips</b> data set (restaurant bills) and the <b>iris</b> flower data set. If the mean and median of a column differ noticeably, suspect outliers or a lopsided (skewed) shape. The tips bills are skewed to the right, while iris sepal width looks bell-shaped.</p>
+   <div class="code"><div class="bar"><span>Python: describing a column</span><button type="button">Copy</button></div><pre>import numpy as np, statistics
+import seaborn as sns
+
+df = sns.load_dataset('tips')
+np.mean(df['total_bill'])            # the average bill
+np.median(df['total_bill'])          # the middle bill
+statistics.mode(df['total_bill'])    # most common bill: 13.42
+
+sns.boxplot(x=df['total_bill'])               # spot outliers
+sns.histplot(df['total_bill'], kde=True)      # histogram + smooth PDF (skewed right)
+
+iris = sns.load_dataset('iris')
+sns.histplot(iris['sepal_width'], kde=True)   # roughly a bell curve
+sns.countplot(x=iris['species'])              # a bar chart of categories
+np.percentile(iris['sepal_length'], [25, 75]) # Q1 = 5.1, Q3 = 6.4, so IQR = 1.3</pre></div>
+  </div>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ PROBABILITY ============ -->
+<section id="probability">
+ <div class="phead"><div class="wrap"><h2>Probability</h2><p>How likely is something? The rules for "or", for "and", and for counting arrangements.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="prob-or">
+  <div class="txt">
+   <h3>Probability is the number of ways it can happen divided by all possible outcomes</h3>
+   <span class="fm">P(event) = ways the event can happen ÷ total possible outcomes</span>
+   <p>Roll a die: P(6) = 1 ÷ 6. Toss a coin: P(head) = 1 ÷ 2. Machine learning leans on this all the time. Logistic regression gives the probability that a point belongs to class A or class B, and Naive Bayes is built on conditional probability (see the next lesson).</p>
+   <p><b>The addition rule ("or")</b> depends on whether the events can happen together.</p>
+   <ul>
+    <li><b>Mutually exclusive</b> events can't happen at the same time: one roll can't give both 1 and 2, and a coin can't land heads and tails at once. Just add:
+     <span class="fm">P(A or B) = P(A) + P(B)</span>
+     Heads or tails: ½ + ½ = 1. Rolling a 1, 3 or 6: 1/6 + 1/6 + 1/6 = 3/6 = <b>0.5</b>.</li>
+    <li><b>Not mutually exclusive</b> events can happen together: one card can be both a queen <i>and</i> a heart. Add, then subtract the overlap so it isn't counted twice:
+     <span class="fm">P(A or B) = P(A) + P(B) − P(A and B)</span>
+     Queen or heart: 4/52 + 13/52 − 1/52 = 16/52 ≈ <b>0.31</b>.</li>
+   </ul>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="vennfig"><svg role="img" aria-label="Two overlapping circles: Queens with 4 cards and Hearts with 13 cards. The queen of hearts sits in the overlap and is counted once."></svg></div>
+   <figcaption>The queen of hearts sits in both circles. Adding 4 + 13 counts it twice, so you subtract it once: 16 cards out of 52.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="prob-and">
+  <div class="txt">
+   <h3>For "A and then B", multiply, updating the odds if the first event changes the second</h3>
+   <p><b>Independent events</b> don't affect each other. A die has no memory, so every roll has the same odds.</p>
+   <span class="fm">P(A and B) = P(A) × P(B)</span>
+   <p>Rolling a 5 and then a 4: 1/6 × 1/6 = <b>1/36</b>.</p>
+   <p><b>Dependent events</b> do affect each other, usually because something is taken away. A bag holds 3 red and 2 green marbles. P(red first) = 3/5. Keep that red marble out, and the bag now has 2 red and 2 green, so P(green next) = 2/4.</p>
+   <span class="fm">P(A and B) = P(A) × P(B | A)</span>
+   <p>P(red, then green) = 3/5 × 2/4 = <b>3/10</b>.</p>
+   <p>"B | A" reads "B given A": the chance of B once A has already happened. That's <b>conditional probability</b>, the heart of <b>Bayes' theorem</b> and the <b>Naive Bayes</b> algorithm.</p>
+   <div class="ex"><b>Worked example: cards</b>
+    <p>Draw a queen, then an ace, without putting the first card back: 4/52 × 4/51 = 16/2,652 ≈ <b>0.006</b>. The second fraction is out of 51 because one card is already gone.</p>
+   </div>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="treefig"><svg role="img" aria-label="A probability tree. From a bag of 3 red and 2 green, red has probability 3/5 and green 2/5. After red, green has 2/4. The highlighted path red then green gives 6/20, which equals 3/10."></svg></div>
+   <figcaption>Multiply along a branch. The orange path is red then green: 3/5 × 2/4 = 6/20. The four leaves always add up to 1.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="perm">
+  <div class="txt">
+   <h3>Permutations count orders; combinations count groups</h3>
+   <p>On a school trip to a chocolate factory, six kinds are made: Dairy Milk, Five Star, Milky Bar, Eclairs, Gems and Silk. A student must write down the <b>first three</b> kinds they see.</p>
+   <p>For the first name there are 6 options, then 5 left, then 4: <b>6 × 5 × 4 = 120</b> possible lists. Order matters here, because "Dairy Milk, Gems, Eclairs" and "Gems, Dairy Milk, Eclairs" are different lists. That's a <b>permutation</b>:</p>
+   <span class="fm">nPr = n! ÷ (n − r)! = 6! ÷ 3! = 120</span>
+   <p>(n! means n × (n−1) × … × 1, so 3! = 3 × 2 × 1 = 6.)</p>
+   <p>If you only care <i>which</i> three chocolates were seen, order stops mattering. Each group of three can be arranged 3! = 6 ways, so there are 120 ÷ 6 = <b>20</b> groups. That's a <b>combination</b>:</p>
+   <span class="fm">nCr = n! ÷ (r! × (n − r)!) = 20</span>
+  </div>
+  <figure class="pic">
+   <div class="perm" role="img" aria-label="Three slots with 6, 5 and 4 choices multiply to 120 orders. The same three chocolates appear in six different orders, which collapse into one combination: 120 divided by 6 is 20.">
+    <div class="slots"><div class="slot"><b>6</b><span>1st seen</span></div><span class="x">×</span><div class="slot"><b>5</b><span>2nd</span></div><span class="x">×</span><div class="slot"><b>4</b><span>3rd</span></div><span class="x">=</span><div class="slot ans"><b>120</b><span>ordered lists</span></div></div>
+    <p style="font-size:15px;margin-bottom:8px">The same three chocolates, written down in 6 different orders:</p>
+    <div class="orders">
+     <div class="ord"><span class="chip k1">Dairy</span><span class="chip k2">Gems</span><span class="chip k3">Eclair</span></div>
+     <div class="ord"><span class="chip k1">Dairy</span><span class="chip k3">Eclair</span><span class="chip k2">Gems</span></div>
+     <div class="ord"><span class="chip k2">Gems</span><span class="chip k1">Dairy</span><span class="chip k3">Eclair</span></div>
+     <div class="ord"><span class="chip k2">Gems</span><span class="chip k3">Eclair</span><span class="chip k1">Dairy</span></div>
+     <div class="ord"><span class="chip k3">Eclair</span><span class="chip k1">Dairy</span><span class="chip k2">Gems</span></div>
+     <div class="ord"><span class="chip k3">Eclair</span><span class="chip k2">Gems</span><span class="chip k1">Dairy</span></div>
+    </div>
+    <div class="collapse">6 permutations → 1 combination, so 120 ÷ 6 = <b>20</b> groups</div>
+   </div>
+   <figcaption>Permutations treat each row as different. Combinations see one bag holding the same three chocolates.</figcaption>
+  </figure>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ TESTING ============ -->
+<section id="testing">
+ <div class="phead"><div class="wrap"><h2>Testing ideas with data</h2><p>Inferential statistics: deciding whether what you see in a sample is real or just luck.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="pvalue">
+  <div class="txt">
+   <h3>A p-value says how surprising your result would be if nothing special were going on</h3>
+   <p><b>The lecture's analogy:</b> think about where your finger lands on a laptop touchpad. Most touches land in the middle; you hardly ever touch the corners. If a region "has p = 0.8", then about 80 of every 100 touches land there. A corner region might have p = 0.01: about 1 touch in 100.</p>
+   <p><b>The testing version:</b> start by assuming the boring explanation is true (nothing changed, the coin is fair). This assumption is called the <b>null hypothesis</b>. Then:</p>
+   <p class="key"><b>p-value</b> = the chance of getting a result <i>at least as extreme as yours</i> if the null hypothesis were true.</p>
+   <p>A small p-value means your result would be a rare "corner touch" in a world where nothing is going on. That's evidence against the null hypothesis. A large p-value means your result is an ordinary "middle touch", with nothing to see.</p>
+   <p><b>Careful:</b> the p-value is <i>not</i> "the probability that the null hypothesis is true". It measures how surprising the data is, assuming the null is true.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="padfig"><svg role="img" aria-label="A laptop touchpad shaded blue most heavily in the middle, where about 90 of 100 touches land, fading toward the corners, where about 1 in 100 touches land."></svg></div>
+   <figcaption>Common results live in the bright middle. A small p-value means your result landed out in a corner, which is surprising if nothing special is happening.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="hypothesis">
+  <div class="txt">
+   <h3>Hypothesis testing in five steps, using a coin you suspect is unfair</h3>
+   <p>Is this coin fair? Toss it 100 times. A fair coin should give about 50 heads, but not exactly 50 every time. How far from 50 is "too far"?</p>
+   <ol class="steps">
+    <li><b>Null hypothesis H<sub>0</sub>: the default</b><span>"The coin is fair." Like a court: innocent until proven guilty.</span></li>
+    <li><b>Alternative hypothesis H<sub>1</sub>: the opposite</b><span>"The coin is unfair."</span></li>
+    <li><b>Pick the significance level α</b><span>Usually 0.05, which means 95% confidence. Decide it before looking at the data.</span></li>
+    <li><b>Run the experiment and compute a test statistic</b><span>Count the heads, or compute z, t or chi-square.</span></li>
+    <li><b>Decide</b><span>Inside the confidence region: fail to reject H<sub>0</sub>. Out in the tails: reject H<sub>0</sub>.</span></li>
+   </ol>
+   <p><b>Who decides what "too far" means?</b> α does, chosen in advance by you or a domain expert. With α = 0.05, the middle 95% of fair-coin results counts as normal, with 2.5% cut off in each tail. For 100 fair tosses that zone runs from about <b>40 to 60 heads</b>.</p>
+   <ul><li>30 heads: outside the zone, so <span class="o">reject H<sub>0</sub></span>; the coin looks unfair. Same for 10 heads or 95 heads.</li><li>55 heads: inside, so there's no evidence the coin is unfair.</li></ul>
+   <p><b>α and confidence are two sides of one coin:</b> α 0.05 ↔ 95% confidence, α 0.20 ↔ 80%, α 0.30 ↔ 70%. A bigger α makes the normal zone narrower, so you reject more easily.</p>
+   <p class="key"><b>Wording matters:</b> you never "prove" H<sub>0</sub>. You either reject it or fail to reject it, just as a court finds someone "not guilty" rather than "innocent".</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="coinfig"><svg role="img" aria-label="A bell curve of heads in 100 fair tosses centered on 50. The middle 95% from about 40 to 60 is the fair zone. Orange tails hold 2.5% each. 30 heads lands in the left tail, so reject; 55 heads lands inside, so keep."></svg></div>
+   <figcaption>The blue zone is what a fair coin usually does. Results in the orange tails are too unusual to blame on luck.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="errors">
+  <div class="txt">
+   <h3>Two ways to be wrong: a false alarm (Type I) or a miss (Type II)</h3>
+   <p>Any test ends in one of four outcomes: two right, two wrong. Use the court example, where H<sub>0</sub> is "the person is innocent".</p>
+   <ul>
+    <li><b>Type I error</b>: you reject H<sub>0</sub> when it's actually true. An innocent person is convicted, like the framed hero in a movie. This is a <b>false positive</b>, and the chance of it happening equals α.</li>
+    <li><b>Type II error</b>: you keep H<sub>0</sub> when it's actually false. A guilty person walks free. This is a <b>false negative</b>.</li>
+   </ul>
+   <p>In machine learning the same grid is called a <b>confusion matrix</b> (true positive, true negative, false positive, false negative). The lecture's homework answer: <b>false positive = Type I, false negative = Type II</b>.</p>
+  </div>
+  <figure class="pic">
+   <div class="tw"><table class="eg" aria-label="Decision versus reality grid"><thead><tr><th></th><th>Reality: H<sub>0</sub> true<span>innocent</span></th><th>Reality: H<sub>0</sub> false<span>guilty</span></th></tr></thead><tbody>
+    <tr><th>Reject H<sub>0</sub><span>convict</span></th><td class="bad">Type I error<span>false positive: innocent person jailed</span></td><td class="good">Correct<span>true positive</span></td></tr>
+    <tr><th>Keep H<sub>0</sub><span>acquit</span></th><td class="good">Correct<span>true negative</span></td><td class="bad">Type II error<span>false negative: guilty person goes free</span></td></tr>
+   </tbody></table></div>
+   <figcaption>Orange cells are the two kinds of mistake. Lowering α makes Type I errors rarer but Type II errors more likely.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="tails">
+  <div class="txt">
+   <h3>Read the question: "different" means two tails; "greater" or "less" means one</h3>
+   <p>Colleges in Karnataka have an <b>85%</b> placement rate. A new college opens, and a sample of 150 students shows a placement rate of <b>88%</b> with an SD of 4%.</p>
+   <ul>
+    <li><b>"Does it have a <i>different</i> placement rate?"</b> The answer could be higher <i>or</i> lower, so the test is <b>two-tailed</b>. α = 0.05 is split 2.5% + 2.5%, with critical values ±1.96.</li>
+    <li><b>"Is its placement rate <i>greater</i> than 85%?"</b> Only the right side matters, so the test is <b>one-tailed</b>, with all 5% in the right tail and a critical value of 1.645. "Less than" puts the 5% in the left tail instead.</li>
+   </ul>
+   <p class="key"><b>Remember:</b> in a one-tailed test, α is <b>not</b> split. All of it sits in one tail.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="tailfig"><svg role="img" aria-label="Left: a two-tailed test with 2.5% orange tails beyond minus and plus 1.96. Right: a one-tailed test with a single 5% orange tail beyond plus 1.645."></svg></div>
+   <figcaption>Same α, two shapes. The question's wording decides where the orange rejection area goes.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="ci">
+  <div class="txt">
+   <h3>A confidence interval gives a range that probably contains the true value</h3>
+   <p>A <b>point estimate</b> is one number from the sample that estimates a population value. The sample mean <span class="xb">x</span> estimates μ, for example x̄ = 2.9 when the true μ is 3. It's close but rarely exact, so we add a margin either side:</p>
+   <span class="fm">confidence interval = point estimate ± margin of error</span>
+   <p>When the population SD σ is known (and n ≥ 30), use z:</p>
+   <span class="fm"><span class="xb">x</span> ± z<sub>α/2</sub> × σ ÷ √n</span>
+   <p>σ ÷ √n is the <b>standard error</b>: how much sample averages wobble from sample to sample. Bigger samples wobble less.</p>
+   <div class="ex"><b>Worked example: CAT quant scores</b>
+    <p>Population SD σ = 100. A sample of n = 25 test takers averages x̄ = 520. Build a 95% interval.</p>
+    <ol><li>95% → α = 0.05 → look up area 0.975 in the z-table → z = <b>1.96</b>.</li>
+    <li>Standard error = 100 ÷ √25 = 20.</li>
+    <li>Margin = 1.96 × 20 = 39.2, so the interval is <b>480.8 to 559.2</b>.</li></ol>
+    <p><b>If σ is unknown</b> and you only have the sample SD s = 80, use t instead. Degrees of freedom = n − 1 = 24, and the t-table gives 2.064. Standard error = 80 ÷ 5 = 16, margin = 33.0, so the interval is <b>487.0 to 553.0</b>.</p>
+   </div>
+   <p><b>What "95% confident" really means:</b> if you repeated the sampling many times and built an interval each time, about 95% of those intervals would contain the true mean. The top picture shows 20 of them.</p>
+   <p class="key"><b>Interview question:</b> "Estimate the average size of sharks worldwide." Measure a sample, compute x̄ and s, and report x̄ ± t × s ÷ √n at your chosen confidence level.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="cifig"><svg role="img" aria-label="Twenty horizontal intervals from twenty different samples. Nineteen cross the vertical line at the true mean; one, in orange, misses it."></svg></div>
+   <div class="fig" id="ciexfig"><svg role="img" aria-label="The worked example's two intervals around 520: 480.8 to 559.2 with z, and 487.0 to 553.0 with t."></svg></div>
+   <figcaption>Top: twenty samples, twenty intervals. About 19 in 20 catch the true mean. Bottom: the two intervals from the worked example.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="ztest">
+  <div class="txt">
+   <h3>One-sample z-test: did a medication change IQ?</h3>
+   <p><b>Use a z-test when</b> you know the population SD σ and the sample is reasonably large (n ≥ 30). (The lecture sometimes uses n = 25 just to make √n easy.)</p>
+   <div class="ex"><b>Worked example</b>
+    <p>Population IQ: mean 100, SD 15. Thirty people who took a new medication average an IQ of 140. Did the medication affect intelligence? α = 0.05.</p>
+    <ol>
+     <li>H<sub>0</sub>: μ = 100. H<sub>1</sub>: μ ≠ 100.</li>
+     <li>α = 0.05, two-tailed (it could raise <i>or</i> lower IQ), so reject if z &lt; −1.96 or z &gt; 1.96.</li>
+     <li>z = (<span class="xb">x</span> − μ) ÷ (σ ÷ √n) = (140 − 100) ÷ (15 ÷ √30) = 40 ÷ 2.74 ≈ <b>14.6</b></li>
+     <li>14.6 is far beyond 1.96, so <span class="o">reject H<sub>0</sub></span>. Because the sample mean is <i>above</i> 100, the medication <b>raised</b> IQ.</li>
+    </ol>
+   </div>
+   <p><b>Why divide by √n?</b> One person's IQ varies a lot, but the average of 30 people varies much less. The standard error σ ÷ √n measures that smaller wobble. (The central limit theorem, near the end of this guide, explains why.)</p>
+   <p><b>Try it:</b> same problem, but the sample mean is 110. You get z = 10 ÷ 2.74 ≈ 3.65, which is still beyond 1.96, so you still reject H<sub>0</sub>.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="ztestfig"><svg role="img" aria-label="A standard normal curve with orange rejection tails beyond minus and plus 1.96 and the keep zone in the middle. An arrow points off the right edge: z equals 14.6 is far off the chart."></svg></div>
+   <figcaption>The test statistic lands so far right it doesn't fit on the page, which is a very clear rejection.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="ttest">
+  <div class="txt">
+   <h3>One-sample t-test: the same question when you don't know the population's spread</h3>
+   <p>Usually you <b>don't</b> know σ. Then you use the sample's own SD, s, and the <b>t-distribution</b>, which needs the <b>degrees of freedom</b>: df = n − 1.</p>
+   <div class="ex"><b>Worked example</b>
+    <p>Same medication study: n = 30, x̄ = 140, but now we only know the sample SD, s = 20.</p>
+    <ol><li>H<sub>0</sub>: μ = 100. H<sub>1</sub>: μ ≠ 100. α = 0.05, two-tailed.</li>
+    <li>df = 30 − 1 = 29. The t-table gives a critical value of <b>±2.045</b>.</li>
+    <li>t = (140 − 100) ÷ (20 ÷ √30) = 40 ÷ 3.65 ≈ <b>10.95</b></li>
+    <li>10.95 &gt; 2.045, so <span class="o">reject H<sub>0</sub></span>. IQ went up.</li></ol>
+   </div>
+   <p><b>Why t has fatter tails:</b> estimating the spread from a small sample adds uncertainty, so you need stronger evidence (a bigger cut-off) to reject. As n grows, t turns into z:</p>
+   <div class="tw"><table class="t"><thead><tr><th>Degrees of freedom</th><th class="n">5</th><th class="n">10</th><th class="n">24</th><th class="n">29</th><th class="n">∞</th></tr></thead><tbody><tr><td>Two-tailed 95% cut-off</td><td class="n">2.571</td><td class="n">2.228</td><td class="n">2.064</td><td class="n">2.045</td><td class="n">1.960</td></tr></tbody></table></div>
+   <p><b>Practice (a real bank interview question):</b> a bank wants to open an ATM in an area. Frame it as a test: H<sub>0</sub>: the average daily withdrawal is at most the break-even amount; H<sub>1</sub>: it's higher (one-tailed). Collect a sample of days, compute t, and decide at 95% confidence.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="tfig"><svg role="img" aria-label="A solid t-distribution curve with 3 degrees of freedom compared with a dashed normal curve. The t curve is lower in the middle and has fatter tails."></svg></div>
+   <figcaption>Solid: t with a small sample. Dashed: normal. More area in the tails means you need a bigger t to be convinced.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="chisquare">
+  <div class="txt">
+   <h3>Chi-square test: have the category proportions changed?</h3>
+   <p>The chi-square (χ²) test is a <b>non-parametric test for categorical data</b> (nominal or ordinal). It compares the counts you <b>observed</b> with the counts you <b>expected</b>.</p>
+   <div class="ex"><b>Worked example: a small town's ages</b>
+    <p>The 2000 census found under 18: 20%, 18–35: 30%, over 35: 50%. In 2010 a sample of 500 people gave 121, 288 and 91. Has the age distribution changed? α = 0.05.</p>
+    <div class="tw"><table class="t"><thead><tr><th>Age group</th><th class="n">Observed</th><th class="n">Expected (500 × %)</th><th class="n">(O − E)² ÷ E</th></tr></thead><tbody>
+     <tr><td>Under 18</td><td class="n">121</td><td class="n">100</td><td class="n">4.41</td></tr>
+     <tr><td>18 to 35</td><td class="n">288</td><td class="n">150</td><td class="n">126.96</td></tr>
+     <tr><td>Over 35</td><td class="n">91</td><td class="n">250</td><td class="n">101.12</td></tr>
+     <tr><td><b>χ²</b></td><td></td><td></td><td class="n"><b>232.49</b></td></tr>
+    </tbody></table></div>
+    <ol><li>H<sub>0</sub>: the 2010 data fits the 2000 distribution. H<sub>1</sub>: it doesn't.</li>
+    <li>Degrees of freedom = number of categories − 1 = 2. The chi-square table (df 2, α 0.05) gives a critical value of <b>5.99</b>.</li>
+    <li>χ² = Σ (O − E)² ÷ E = <b>232.49</b>, far above 5.99, so <span class="o">reject H<sub>0</sub></span>. The town's age mix has changed.</li></ol>
+   </div>
+   <p class="key"><b>Remember:</b> chi-square only looks at the right tail. A bigger mismatch always means a bigger χ².</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="chifig"><svg role="img" aria-label="Grouped bars comparing observed 2010 counts 121, 288 and 91 with expected counts 100, 150 and 250. Beside them, a chi-square curve with 2 degrees of freedom, orange tail beyond 5.99, and an arrow showing 232.5 is far beyond."></svg></div>
+   <figcaption>The 18–35 and over-35 bars miss their expected heights by a mile. That mismatch is what χ² measures.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="pvalue-calc">
+  <div class="txt">
+   <h3>From test statistic to p-value, and the one rule for using it</h3>
+   <div class="ex"><b>Worked example: weights in Bangalore</b>
+    <p>The average weight of all residents is 168 lb, SD 3.9. A sample of 36 people averages 169.5 lb. Is that different? α = 0.05, two-tailed.</p>
+    <ol><li>z = (169.5 − 168) ÷ (3.9 ÷ √36) = 1.5 ÷ 0.65 ≈ <b>2.31</b>. That's beyond 1.96, so reject H<sub>0</sub>.</li>
+    <li><b>Now the p-value:</b> the z-table gives 0.9895 to the left of 2.31, so each tail holds about 0.0105.</li>
+    <li>It's a two-tailed test, so add both tails: p ≈ 0.0105 + 0.0105 ≈ <b>0.021</b>.</li></ol>
+   </div>
+   <p class="key"><b>The rule:</b> if <b>p ≤ α</b>, reject H<sub>0</sub>. If <b>p &gt; α</b>, fail to reject H<sub>0</sub>.<br>Here 0.021 ≤ 0.05, so reject. Both methods (critical value or p-value) always agree.</p>
+   <p><b>Second example:</b> students at a college have an average age of 24, SD 1.5. A sample of 36 averages 25. Then z = 1 ÷ (1.5 ÷ 6) = <b>4</b>, and p ≈ 0.00006, which is tiny, so reject H<sub>0</sub>.</p>
+   <p>In practice, software reports the p-value for you; you just compare it with α.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="pfig"><svg role="img" aria-label="A standard normal curve with orange tails beyond minus and plus 2.31, each about 1.05 percent, together giving p of about 0.021. Dashed lines mark the alpha boundary at plus and minus 1.96."></svg></div>
+   <figcaption>The p-value is the orange area beyond your result in both tails. It's smaller than the 5% beyond ±1.96, so the result counts as significant.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson solo" id="python2">
+  <div class="txt">
+   <h3>Run the tests in Python</h3>
+   <p>The libraries do the arithmetic and hand back a test statistic and a p-value; your only job is the decision rule. In the lecture, drawing different random samples of ages gave p-values such as 0.76 and 0.92 (fail to reject) and 0.015 and 0.006 (reject): different samples, different evidence.</p>
+   <div class="cols2">
+    <div class="code"><div class="bar"><span>Python: z-test and t-test</span><button type="button">Copy</button></div><pre>from statsmodels.stats.weightstats import ztest
+from scipy.stats import ttest_1samp
+
+# IQ of 20 patients after the drug, vs the known mean of 100
+z, p = ztest(iq_after_drug, value=100)
+
+# sample of ages vs a claimed population mean of 30
+t, p = ttest_1samp(age_sample, popmean=30)
+
+alpha = 0.05
+if p &lt;= alpha:
+    print('Reject H0: the difference is significant')
+else:
+    print('Fail to reject H0: could just be chance')</pre></div>
+    <div class="code"><div class="bar"><span>Python: chi-square and correlation</span><button type="button">Copy</button></div><pre>from scipy.stats import chisquare
+import seaborn as sns
+
+# census example: observed vs expected counts
+chisquare([121, 288, 91], f_exp=[100, 150, 250])
+# statistic = 232.49, p-value is essentially 0, so reject H0
+
+df = sns.load_dataset('iris')
+df.corr(numeric_only=True)                     # Pearson
+df.corr(method='spearman', numeric_only=True)  # Spearman
+sns.pairplot(df)                               # every pair as a scatter</pre></div>
+   </div>
+  </div>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ RELATIONSHIPS ============ -->
+<section id="relationships">
+ <div class="phead"><div class="wrap"><h2>Relationships between variables</h2><p>Do two variables move together? Covariance gives the direction; correlation gives the direction and the strength.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="covariance">
+  <div class="txt">
+   <h3>Covariance tells you whether two variables rise and fall together</h3>
+   <p>Weight 50 kg goes with height 160 cm, 60 kg with 170 cm, 70 kg with 180 cm: as one rises, so does the other. Study and play hours work the opposite way: 2 hours of study and 6 of play, 3 and 4, 4 and 3. As one rises, the other falls.</p>
+   <span class="fm">cov(x, y) = Σ (x − <span class="xb">x</span>)(y − <span class="xb">y</span>) ÷ (n − 1)</span>
+   <p>(Divide by N instead of n − 1 for a whole population.)</p>
+   <ul><li><b>Positive</b>: they move in the same direction.</li><li><b>Negative</b>: they move in opposite directions.</li><li><b>Around zero</b>: no straight-line relationship.</li></ul>
+   <p class="key"><b>The weakness:</b> covariance has no fixed scale. One pair might give 100 and another 1,000, and you can't tell which relationship is stronger. Change the units (cm to m) and the number changes too. Correlation fixes this.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="covfig"><svg role="img" aria-label="Three scatter plots: points rising left to right, positive covariance; points falling, negative covariance; and a shapeless cloud, covariance near zero."></svg></div>
+   <figcaption>The three patterns covariance can detect. The r values come from the dots drawn here.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson" id="correlation">
+  <div class="txt">
+   <h3>Pearson correlation squeezes covariance into −1 to +1; Spearman does the same with ranks</h3>
+   <span class="fm">Pearson r = cov(x, y) ÷ (σ<sub>x</sub> × σ<sub>y</sub>)</span>
+   <p>Dividing by both SDs always lands the answer between <b>−1 and +1</b>. +1 means a perfect rising straight line, −1 a perfect falling one, and 0 no straight-line relationship. The closer to ±1, the stronger it is.</p>
+   <p><b>The catch:</b> Pearson measures <i>straight-line</i> (linear) relationships only. If y always rises with x but along a curve, Pearson gives less than 1. For the curve in the picture it gives <b>0.85</b>.</p>
+   <p><b>Spearman rank correlation (ρ, "rho")</b> fixes that. Replace each value with its rank, then run Pearson on the ranks:</p>
+   <span class="fm">Spearman ρ = cov(rank x, rank y) ÷ (σ<sub>rank x</sub> × σ<sub>rank y</sub>)</span>
+   <p>Heights 180, 170, 160, 150, 145 get ranks 1–5; weights 85, 75, 62, 60, 55 also get ranks 1–5. The ranks match perfectly, so ρ = 1. Spearman captures <b>any relationship that only goes up (or only goes down), even a curved one</b>; the jargon is "monotonic".</p>
+   <p class="key"><b>Interview question:</b> "Why use Spearman?" Because it captures non-linear relationships that keep rising or falling, while Pearson only measures straight lines.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="spfig"><svg role="img" aria-label="Twelve points rising along a steepening curve, with a dashed straight best-fit line that misses the curve. Pearson r is 0.85 while Spearman rho is 1.00."></svg></div>
+   <figcaption>y always rises with x, but not in a straight line. Pearson is marked down for the curve; Spearman, which only checks the order, scores it a perfect 1.</figcaption>
+  </figure>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ DISTRIBUTIONS ============ -->
+<section id="distributions">
+ <div class="phead"><div class="wrap"><h2>More distributions</h2><p>Beyond the bell: the theorem that makes the bell show up anyway, and the other shapes you'll meet in real data.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="clt">
+  <div class="txt">
+   <h3>Central limit theorem: averages of samples form a bell, whatever the original shape</h3>
+   <p>Take a population of <i>any</i> shape, even a lopsided one. Draw many samples, each with <b>n ≥ 30</b> values, and compute the mean of each sample. Plot all those means and they form a <b>normal distribution</b>:</p>
+   <ul><li>centered on the population's true mean μ,</li><li>with a spread of σ ÷ √n (the standard error again).</li></ul>
+   <p>The more samples you take, the smoother the bell; the bigger each sample, the narrower it gets.</p>
+   <p class="key"><b>Why it matters:</b> it's the reason z-tests, t-tests and confidence intervals work even when the raw data isn't normal. They're all about averages, and averages behave.</p>
+  </div>
+  <figure class="pic">
+   <div class="fig" id="cltfig"><svg role="img" aria-label="Left: a population histogram that is heavily skewed to the right. Right: a histogram of 1,500 sample means, each from 30 values, which forms a symmetric bell with a normal curve drawn over it."></svg></div>
+   <figcaption>Left: the raw data is badly lopsided. Right: averages of samples of 30 from that same data come out bell-shaped.</figcaption>
+  </figure>
+ </article>
+
+ <article class="lesson solo" id="shapes">
+  <div class="txt">
+   <h3>A field guide to the other shapes</h3>
+   <p>When outcomes can be counted (0, 1, 2…), the chart is a <b>probability mass function (PMF)</b>, drawn as bars. For continuous values it is a <b>probability density function (PDF)</b>, drawn as a smooth curve.</p>
+   <div class="cards">
+    <div class="card"><h4>Bernoulli</h4><div class="fig" id="dbern"><svg role="img" aria-label="Two bars: tails 0.7 and heads 0.3."></svg></div><p>One trial, two outcomes: success with probability p, failure with q = 1 − p. A fair coin has p = 0.5; this unfair coin has p = 0.3 for heads, so q = 0.7.</p></div>
+    <div class="card"><h4>Binomial</h4><div class="fig" id="dbin"><svg role="img" aria-label="Bars for 0 to 10 heads in 10 tosses, highest at 5."></svg></div><p>Many Bernoulli trials added up. B(n, p): the number of successes in n tries. Here, heads in 10 fair tosses. P(k) = nCk × p<sup>k</sup> × q<sup>n−k</sup>.</p></div>
+    <div class="card"><h4>Log-normal</h4><div class="fig" id="dlog"><svg role="img" aria-label="A curve that rises fast then trails off in a long right tail."></svg></div><p>Right-skewed with a long tail: wealth, or the length of comments people write (most are short, a few are very long). Take the log of the values and you get a normal distribution.</p></div>
+    <div class="card"><h4>Pareto (power law)</h4><div class="fig" id="dpar"><svg role="img" aria-label="A steeply falling curve, and two bars showing 20% of people holding 80% of the wealth."></svg></div><p>The 80/20 rule: 80% of the wealth is held by 20% of the people, 80% of sales come from 20% of products. Not Gaussian. Transformations such as Box–Cox can reshape it toward normal.</p></div>
+    <div class="card"><h4>Poisson</h4><div class="fig" id="dpoi"><svg role="img" aria-label="Bars for counts 0 to 10 with an average of 3, peaking at 2 and 3."></svg></div><p>Counts of events in a fixed window, such as calls per hour or emails per minute, with an average rate λ (here 3). The lecture leaves this one as homework.</p></div>
+    <div class="card"><h4>Q-Q plot: is it normal?</h4><div class="fig" id="dqq"><svg role="img" aria-label="Blue points from normal data lie along a straight line; orange points from skewed data bend away from it."></svg></div><p>Plot your data's quantiles against a normal distribution's. Normal data hugs the straight line (blue); skewed data bends away (orange). If it bends, try a log or Box–Cox transformation.</p></div>
+   </div>
+  </div>
+ </article>
+
+ </div></div>
+</section>
+
+<!-- ============ REVIEW ============ -->
+<section id="review">
+ <div class="phead"><div class="wrap"><h2>Review</h2><p>Pick the right test, keep the formulas to hand, and check you can answer the interview questions.</p></div></div>
+ <div class="lessons"><div class="wrap">
+
+ <article class="lesson" id="chooser">
+  <div class="txt">
+   <h3>Which test should I use? Four questions decide it</h3>
+   <p>Work down the chart on the right and stop at the first "yes". Every test then follows the same five steps: state H<sub>0</sub> and H<sub>1</sub>, pick α, find the cut-off, compute the statistic, and decide (or compare p with α).</p>
+   <ul>
+    <li><b>Chi-square</b>: counts in categories (age groups, flower types).</li>
+    <li><b>ANOVA, also called the F-test</b>: comparing the averages of three or more groups. The course names it but leaves the full walkthrough to a separate video.</li>
+    <li><b>z-test</b>: one average against a known value, when σ is known and n ≥ 30.</li>
+    <li><b>t-test</b>: the same, when σ is unknown (the usual case).</li>
+    <li><b>Confidence interval</b>: when you want a range rather than a yes or no.</li>
+    <li><b>Correlation</b>: when you want to know whether two numeric variables move together.</li>
+   </ul>
+  </div>
+  <figure class="pic">
+   <div class="chooser" role="img" aria-label="Decision chart. Counts of categories: chi-square. Three or more group averages: ANOVA. Population standard deviation known and n at least 30: z-test. Otherwise: t-test.">
+    <div class="cq"><div class="q">Is the data counts of categories?</div><div class="a"><b>Chi-square test</b>yes → observed vs expected counts</div></div>
+    <div class="cdown">no ↓</div>
+    <div class="cq"><div class="q">Comparing averages of 3 or more groups?</div><div class="a"><b>ANOVA (F-test)</b>yes → compare group means</div></div>
+    <div class="cdown">no ↓ one average vs a known value</div>
+    <div class="cq"><div class="q">Do you know the population σ, and is n ≥ 30?</div><div class="a"><b>z-test</b>yes → z = (x̄ − μ) ÷ (σ/√n)</div></div>
+    <div class="cdown">no ↓</div>
+    <div class="cend"><b>t-test</b><br>use the sample's s, df = n − 1: t = (x̄ − μ) ÷ (s/√n)</div>
+   </div>
+   <figcaption>Stop at the first orange box that applies. Most real problems end at the t-test.</figcaption>
+  </figure>
+ </article>
+
+ </div></div>
+</section>
+
+<section class="band cheat" id="cheat-sheet">
+ <div class="wrap">
+  <h2 style="margin-bottom:18px">Formula cheat sheet</h2>
+  <div class="tw"><table class="t"><thead><tr><th>Idea</th><th>Formula</th><th>In plain words</th></tr></thead><tbody>
+   <tr><td>Mean</td><td class="nw">μ = Σx ÷ N, &nbsp;x̄ = Σx ÷ n</td><td>Add up, divide by the count</td></tr>
+   <tr><td>Median, mode</td><td>middle value; most frequent value</td><td>Median resists outliers; mode works for categories</td></tr>
+   <tr><td>Variance</td><td class="nw">σ² = Σ(x − μ)² ÷ N, &nbsp;s² = Σ(x − x̄)² ÷ (n − 1)</td><td>Average squared distance from the mean</td></tr>
+   <tr><td>Standard deviation</td><td class="nw">σ = √σ²</td><td>Typical distance from the mean, in real units</td></tr>
+   <tr><td>Percentile rank</td><td class="nw">(values below x) ÷ n × 100</td><td>% of the data below x</td></tr>
+   <tr><td>Value at percentile</td><td class="nw">position = P ÷ 100 × (n + 1)</td><td>Count to that position in the sorted list</td></tr>
+   <tr><td>IQR and fences</td><td class="nw">Q3 − Q1; &nbsp;Q1 − 1.5·IQR, &nbsp;Q3 + 1.5·IQR</td><td>Outside the fences = outlier</td></tr>
+   <tr><td>z-score</td><td class="nw">z = (x − μ) ÷ σ</td><td>How many SDs from the mean</td></tr>
+   <tr><td>Min-max scaling</td><td class="nw">(x − min) ÷ (max − min)</td><td>Squeeze into 0 to 1</td></tr>
+   <tr><td>Addition rule</td><td class="nw">P(A or B) = P(A) + P(B) − P(A and B)</td><td>Drop the last term if A and B can't both happen</td></tr>
+   <tr><td>Multiplication rule</td><td class="nw">P(A and B) = P(A) × P(B | A)</td><td>P(B | A) = P(B) if independent</td></tr>
+   <tr><td>Permutation, combination</td><td class="nw">n! ÷ (n − r)!, &nbsp;n! ÷ (r!(n − r)!)</td><td>Orders vs groups</td></tr>
+   <tr><td>Standard error</td><td class="nw">σ ÷ √n &nbsp;(or s ÷ √n)</td><td>How much sample averages wobble</td></tr>
+   <tr><td>Confidence interval</td><td class="nw">x̄ ± z·σ/√n &nbsp;or &nbsp;x̄ ± t·s/√n</td><td>Point estimate ± margin of error</td></tr>
+   <tr><td>z-test, t-test</td><td class="nw">(x̄ − μ) ÷ (σ/√n), &nbsp;(x̄ − μ) ÷ (s/√n), df = n − 1</td><td>Distance of the sample mean, in standard errors</td></tr>
+   <tr><td>Chi-square</td><td class="nw">χ² = Σ (O − E)² ÷ E, &nbsp;df = categories − 1</td><td>Total mismatch between observed and expected</td></tr>
+   <tr><td>Covariance, correlation</td><td class="nw">Σ(x − x̄)(y − ȳ) ÷ (n − 1); &nbsp;r = cov ÷ (σx·σy)</td><td>Direction; direction and strength (−1 to +1)</td></tr>
+   <tr><td>Bernoulli, binomial</td><td class="nw">P(1) = p; &nbsp;P(k) = nCk·p<sup>k</sup>·(1 − p)<sup>n−k</sup></td><td>One trial; k successes in n trials</td></tr>
+   <tr><td>Decision rule</td><td class="nw">p ≤ α → reject H<sub>0</sub></td><td>Otherwise fail to reject</td></tr>
+   <tr><td>Numbers to know</td><td class="nw">68 / 95 / 99.7%; &nbsp;1.96; &nbsp;1.645; &nbsp;5.99</td><td>Empirical rule; 95% two-tailed z; 95% one-tailed z; χ² df 2</td></tr>
+  </tbody></table></div>
+ </div>
+</section>
+
+<section class="lessons" id="self-test" style="padding-top:clamp(32px,4vw,52px);padding-bottom:20px">
+ <div class="wrap">
+  <h2 style="margin-bottom:8px">Self-test</h2>
+  <p style="color:var(--mut)">Interview-style questions from the course. Try each one out loud, then open it to check.</p>
+  <div class="cols2">
+   <div>
+    <details class="q"><summary>What's the difference between descriptive and inferential statistics?</summary><div>Descriptive statistics summarizes the data you have (averages, spread, charts). Inferential statistics uses a sample to draw conclusions about a whole population (tests, confidence intervals).</div></details>
+    <details class="q"><summary>Bar chart or histogram?</summary><div>A bar chart is for categories or discrete values, so the bars have gaps. A histogram is for continuous values grouped into bins, so the bars touch.</div></details>
+    <details class="q"><summary>What is a probability density function (PDF)?</summary><div>A smoothed histogram: a curve showing where the values are concentrated, usually built with a kernel density estimator.</div></details>
+    <details class="q"><summary>Nominal vs ordinal data?</summary><div>Both are categories. Ordinal categories have a natural order (ranks, T-shirt sizes); nominal ones don't (colours, flower types).</div></details>
+    <details class="q"><summary>Why does sample variance divide by n − 1?</summary><div>Bessel's correction. A sample sits closer to its own mean than to the true mean, so dividing by n underestimates the spread; n − 1 corrects for that.</div></details>
+    <details class="q"><summary>Your data has outliers. Mean or median?</summary><div>The median. One extreme value can drag the mean a long way (3.2 became 12 in the lecture), while the median barely moves.</div></details>
+    <details class="q"><summary>What is a box plot for?</summary><div>Showing the five-number summary at a glance and flagging outliers that fall outside Q1 − 1.5·IQR and Q3 + 1.5·IQR.</div></details>
+    <details class="q"><summary>Is a pin code a numeric variable?</summary><div>No. It's categorical: digits used as a label. Averaging pin codes means nothing.</div></details>
+    <details class="q"><summary>Standardization vs normalization?</summary><div>Standardization uses the z-score to give mean 0 and SD 1. Normalization (min-max) rescales values into a fixed range such as 0 to 1, as when dividing image pixels by 255.</div></details>
+   </div>
+   <div>
+    <details class="q"><summary>Type I vs Type II error: which is a false positive?</summary><div>Type I = rejecting a true H<sub>0</sub> = false positive (an innocent person convicted). Type II = keeping a false H<sub>0</sub> = false negative (a guilty person walks free).</div></details>
+    <details class="q"><summary>When do you use a z-test rather than a t-test?</summary><div>A z-test when the population SD σ is known and n ≥ 30. A t-test when σ is unknown and you use the sample SD s, with df = n − 1.</div></details>
+    <details class="q"><summary>What is the chi-square test used for?</summary><div>It's a non-parametric test on categorical (nominal or ordinal) data. It checks whether observed counts match expected proportions.</div></details>
+    <details class="q"><summary>p-value vs significance level?</summary><div>α is the threshold you choose in advance (such as 0.05). The p-value comes from your data: how surprising the result would be if H<sub>0</sub> were true. If p ≤ α, reject H<sub>0</sub>.</div></details>
+    <details class="q"><summary>Covariance vs correlation?</summary><div>Both show direction. Covariance has no fixed scale and changes with units. Pearson correlation divides by both SDs, so it always sits between −1 and +1 and also shows strength.</div></details>
+    <details class="q"><summary>Why use Spearman rather than Pearson?</summary><div>Spearman works on ranks, so it captures any steadily rising or falling relationship, including curved ones. Pearson only measures straight-line relationships.</div></details>
+    <details class="q"><summary>What does the central limit theorem say?</summary><div>Means of many samples (n ≥ 30) from any population form a normal distribution centered on μ, with a spread of σ ÷ √n.</div></details>
+    <details class="q"><summary>Practice: in the IQ medication test, what if the sample mean is 110?</summary><div>z = (110 − 100) ÷ (15 ÷ √30) ≈ 3.65. That's above 1.96, so you still reject H<sub>0</sub>: the medication changed IQ.</div></details>
+    <details class="q"><summary>Practice: how would you estimate the average size of sharks worldwide?</summary><div>Measure a random sample of sharks, compute x̄ and s, and report a confidence interval x̄ ± t × s ÷ √n (for example at 95%, with df = n − 1).</div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="lessons" id="source-notes" style="padding-top:clamp(28px,4vw,44px);padding-bottom:36px">
+ <div class="wrap" style="max-width:1240px">
+  <h2 style="margin-bottom:10px">Notes on the source</h2>
+  <p style="max-width:75ch">This guide follows the course transcript chapter by chapter. A spoken lecture has slips, so a few things are corrected or filled in here:</p>
+  <ul class="notes" style="max-width:85ch">
+   <li><b>The p-value rule.</b> The lecture sometimes says it backwards (for example, calling p = 0.11 a rejection at α = 0.05). The correct rule is: p ≤ α → reject H<sub>0</sub>; p &gt; α → fail to reject. So p = 0.11 means do <i>not</i> reject.</li>
+   <li><b>What a p-value means.</b> It isn't "the probability that H<sub>0</sub> is correct". It's the chance of a result this extreme if H<sub>0</sub> were true.</li>
+   <li><b>Chi-square example.</b> The statistic is 232.49 (the transcript reads it as 232.94 and 494). The test uses the right tail only, not two tails.</li>
+   <li><b>IQ below 85.</b> The answer is 15.9%. The lecture reads 0.8413 from the table and stops before subtracting it from 1.</li>
+   <li><b>Bangalore weights.</b> z = 2.31 gives a two-tailed p of about 0.021. The transcript's table readings drift, but the conclusion (reject) is the same.</li>
+   <li><b>Queen then ace.</b> Without replacement it's 4/52 × 4/51; the lecture wrote 50.</li>
+   <li><b>Type II error</b> is a false negative; the lecture corrects itself on this mid-way.</li>
+   <li><b>Rebuilt or recalculated data.</b> The 20-value percentile data set was garbled in the transcript, so it was rebuilt to give the lecture's answers (80th, 85th, 5 and 9). The age histogram counts were recalculated from the listed ages. The coin example uses the real SD of 100 fair tosses (5 heads), which gives a 95% zone of about 40–60.</li>
+   <li><b>Named but not taught.</b> ANOVA (F-test), Q-Q plots, data transformations (log, Box–Cox) and the Poisson distribution are mentioned in the course and summarized briefly here.</li>
+  </ul>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Built from the course transcript in <i>statistics.docx</i>. Diagrams are drawn from the worked examples' own numbers; the random-looking dots use a fixed seed, so they look the same on every visit.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+let seed=1;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const gauss=()=>{let u=0;while(u===0)u=rnd();const v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const f1=n=>(+n).toFixed(1);
+const T=(x,y,s,c,a)=>`<text x="${f1(x)}" y="${f1(y)}" class="${c||''}" text-anchor="${a||'middle'}">${s}</text>`;
+const L=(x1,y1,x2,y2,c)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" class="${c||'ax'}"/>`;
+const R=(x,y,w,h,c,rx)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(Math.max(0,w))}" height="${f1(Math.max(0,h))}" class="${c||''}"${rx?` rx="${rx}"`:''}/>`;
+const C=(x,y,r,c,st)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" class="${c||''}"${st?` style="${st}"`:''}/>`;
+const P=(d,c)=>`<path d="${d}" class="${c||''}"/>`;
+const A=(x1,y1,x2,y2,c)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" class="${c||'ar'}" marker-end="url(#${c==='aro'?'mo':'mi'})"/>`;
+const phi=x=>Math.exp(-x*x/2)/2.5066282746;
+const erf=x=>{const s=x<0?-1:1;x=Math.abs(x);const k=1/(1+0.3275911*x);return s*(1-((((1.061405429*k-1.453152027)*k+1.421413741)*k-0.284496736)*k+0.254829592)*k*Math.exp(-x*x))};
+const Phi=x=>0.5*(1+erf(x/Math.SQRT2));
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+const lgam=x=>{if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-lgam(1-x);x-=1;let a=LG[0];const t=x+7.5;for(let i=1;i<9;i++)a+=LG[i]/(x+i);return 0.9189385332+(x+0.5)*Math.log(t)-t+Math.log(a)};
+const tpdf=(x,v)=>Math.exp(lgam((v+1)/2)-lgam(v/2)-0.5*Math.log(v*Math.PI)-(v+1)/2*Math.log(1+x*x/v));
+const nrm=(m,s)=>x=>phi((x-m)/s)/s;
+const choose=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const pearson=(a,b)=>{const ma=mean(a),mb=mean(b);let c=0,va=0,vb=0;a.forEach((v,i)=>{c+=(v-ma)*(b[i]-mb);va+=(v-ma)**2;vb+=(b[i]-mb)**2});return c/Math.sqrt(va*vb)};
+const ranks=a=>{const s=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]);const r=new Array(a.length);s.forEach((p,k)=>r[p[1]]=k+1);return r};
+const neg=v=>v<0?'−'+Math.abs(v):String(v);
+
+function fig(id,hf,draw){
+ const box=$(id);if(!box)return;const s=box.querySelector('svg');const hfn=typeof hf==='function'?hf:()=>hf;
+ let first=true,lw=0,lh=0;
+ const go=()=>{const W=Math.round(box.clientWidth);if(!W)return;const H=Math.round(hfn(W));if(W===lw&&H===lh)return;lw=W;lh=H;box.style.height=H+'px';s.setAttribute('viewBox',`0 0 ${W} ${H}`);try{s.innerHTML=draw(W,H,first)}catch(e){console.error(id,e)}first=false};
+ const ro=new ResizeObserver(go);ro.observe(box);
+}
+
+// density curve in a panel
+function dens(bx,o){
+ const ml=o.ml??12,mr=o.mr??12,mt=o.mt??30,mb=o.mb??34;
+ const x0=bx.x+ml,x1=bx.x+bx.w-mr,yb=bx.y+bx.h-mb,yt=bx.y+mt;
+ const a=o.a,b=o.b,f=o.f;let ym=o.ymax;
+ if(!ym){ym=0;for(let i=0;i<=300;i++)ym=Math.max(ym,f(a+(b-a)*i/300));ym*=1.06}
+ const X=x=>x0+(x-a)/(b-a)*(x1-x0),Y=y=>yb-Math.min(y,ym)/ym*(yb-yt),Yf=fr=>yb-fr*(yb-yt);
+ const path=(lo,hi,ff)=>{const n=Math.max(8,Math.ceil(240*(hi-lo)/(b-a)));let d='';for(let i=0;i<=n;i++){const x=lo+(hi-lo)*i/n;d+=(i?'L':'M')+f1(X(x))+','+f1(Y(ff(x)))}return d};
+ let g='';
+ for(const [lo0,hi0,c] of (o.shade||[])){const lo=Math.max(a,lo0),hi=Math.min(b,hi0);if(hi>lo)g+=P(path(lo,hi,f)+`L${f1(X(hi))},${f1(yb)}L${f1(X(lo))},${f1(yb)}Z`,c)}
+ if(o.f2)g+=P(path(a,b,o.f2),'cv2');
+ g+=P(path(a,b,f),o.cc||'cv');
+ g+=L(x0-4,yb,x1+4,yb,'ax');
+ for(const v of (o.ticks||[])){const [x,l]=Array.isArray(v)?v:[v,String(v)];g+=L(X(x),yb,X(x),yb+5,'ax')+T(X(x),yb+21,l,'m')}
+ for(const k of (o.marks||[])){const x=X(k.x),top=k.top!=null?Yf(k.top):Y(f(k.x));g+=L(x,yb,x,top,k.c||'mk');if(k.l)g+=T(x+(k.dx||0),top-8,k.l,k.tc||'',k.an)}
+ for(const k of (o.labels||[]))g+=T(X(k[0]),Yf(k[1]),k[2],k[3]||'',k[4]);
+ if(o.more)g+=o.more(X,Yf,yb,yt);
+ return g;
+}
+const bars=(bx,vals,labs,o={})=>{
+ const l=bx.x+(o.ml??10),r=bx.x+bx.w-10,t=bx.y+(o.mt??22),b=bx.y+bx.h-26,n=vals.length,bw=(r-l)/n,mx=o.max||Math.max(...vals)*1.15,gap=o.gap??0.22;
+ let g=L(l,b,r,b,'ax');
+ vals.forEach((v,i)=>{const h=v/mx*(b-t),x=l+i*bw+bw*gap/2,w=bw*(1-gap);g+=R(x,b-h,w,h,o.hl&&o.hl(i)?'baro':'bar');if(o.vl)g+=T(x+w/2,b-h-6,o.vl(v,i),'m');if(labs[i]!=null&&labs[i]!=='')g+=T(x+w/2,b+18,labs[i],'m')});
+ return g;
+};
+
+// HERO
+fig('hero',W=>W<560?300:380,(W,H,first)=>{
+ seed=11;
+ const sm=W<560,l=12,r=12,top=sm?78:92,bot=40,pw=W-l-r,base=H-bot,ph=base-top;
+ const d=sm?7:9,nc=Math.floor(pw/d),a=-3.8,b=3.8,bw=(b-a)/nc,cw=pw/nc;
+ const N=Math.round((0.9*ph/d)/(bw*0.39894));
+ const cnt=new Array(nc).fill(0);let g='';
+ for(let i=0;i<N;i++){const z=gauss();if(z<a||z>=b)continue;const c=Math.floor((z-a)/bw);const k=cnt[c]++;const y=base-(k+0.5)*d;if(y<top-6)continue;const zc=Math.abs(a+(c+0.5)*bw);const cl=zc<1?'h1':zc<2?'h2':zc<3?'h3':'ho';g+=C(l+(c+0.5)*cw,y,(d*0.4).toFixed(1),cl+(first?' drop':''),first?`animation-delay:${Math.round(k*30+rnd()*260)}ms`:'')}
+ const X=x=>l+(x-a)/(b-a)*pw,Yc=x=>base-N*bw*phi(x)*d;
+ let cv='';for(let i=0;i<=220;i++){const x=a+(b-a)*i/220;cv+=(i?'L':'M')+f1(X(x))+','+f1(Yc(x))}
+ g+=P(cv,'hcv')+L(l,base,W-r,base,'hax');
+ [[3,top-58,sm?'99.7%':'99.7% within 3σ'],[2,top-36,sm?'95%':'95% within 2σ'],[1,top-14,sm?'68%':'68% within 1σ']].forEach(([k,y,s])=>{g+=L(X(-k),y,X(k),y,'hax')+L(X(-k),y-5,X(-k),y+5,'hax')+L(X(k),y-5,X(k),y+5,'hax')+T(X(0),y-6,s,'hl b')});
+ const tl=sm?['−3σ','−2σ','−σ','μ','+σ','+2σ','+3σ']:['μ − 3σ','μ − 2σ','μ − σ','μ (mean)','μ + σ','μ + 2σ','μ + 3σ'];
+ for(let k=-3;k<=3;k++)g+=L(X(k),base,X(k),base+5,'hax')+T(X(k),base+22,tl[k+3],'hl');
+ return g;
+});
+
+// POPULATION
+fig('popfig',280,W=>{
+ seed=5;let g='';const H=280;
+ const ex=W*0.29,ey=H*0.42,rx=W*0.25,ry=H*0.33;
+ g+=`<ellipse cx="${f1(ex)}" cy="${f1(ey)}" rx="${f1(rx)}" ry="${f1(ry)}" class="pz"/>`;
+ const pts=[],np=Math.round(70+W/7);while(pts.length<np){const x=rnd()*2-1,y=rnd()*2-1;if(x*x+y*y<0.8)pts.push([ex+x*rx,ey+y*ry])}
+ const pick=[];while(pick.length<10){const i=Math.floor(rnd()*pts.length);if(!pick.includes(i))pick.push(i)}
+ pts.forEach((p,i)=>g+=C(p[0],p[1],3.6,pick.includes(i)?'dor':'dmut'));
+ const sr=Math.min(W*0.12,ry*0.85),sx=W-16-sr,sy=ey;
+ g+=C(sx,sy,sr,'pz');
+ pick.forEach((_,j)=>{const ring=j<7,ang=(ring?j/7:(j-7)/3)*2*Math.PI+0.3,rr=ring?sr*0.62:sr*0.25;g+=C(sx+Math.cos(ang)*rr,sy+Math.sin(ang)*rr,3.6,'dor')});
+ const ax1=ex+rx+6,ax2=sx-sr-6,nar=ax2-ax1<120;
+ g+=A(ax1,ey-12,ax2,ey-12,'ar')+T((ax1+ax2)/2,ey-20,nar?'sample':'pick a sample','m')+A(ax2,ey+12,ax1,ey+12,'ar')+T((ax1+ax2)/2,ey+30,nar?'estimate':'estimate the whole','m');
+ g+=T(ex,ey+ry+26,'Population, size N','t b')+T(ex,ey+ry+44,'everyone you care about','m')+T(sx,ey+ry+26,'Sample, size n','t b')+T(sx,ey+ry+44,'who you measure','m');
+ return g;
+});
+
+// SAMPLING
+fig('sampfig',W=>W>=700?240:440,(W,H)=>{
+ const cols=W>=700?4:2,rows=4/cols,pw=W/cols,ph=H/rows,gc=6,gr=5;
+ const nm=['Simple random','Stratified','Systematic','Convenience'];let g='';
+ for(let p=0;p<4;p++){
+  seed=3+p*7;
+  const ox=(p%cols)*pw,oy=Math.floor(p/cols)*ph,s=Math.min((pw-28)/gc,(ph-56)/gr),gx=ox+(pw-s*gc)/2,gy=oy+40;
+  g+=T(ox+pw/2,oy+24,nm[p],'t b');
+  const pick=new Set();
+  if(p===0){while(pick.size<6)pick.add(Math.floor(rnd()*30))}
+  if(p===1){[[0,12,2],[12,24,2],[24,30,1]].forEach(([a,b,n],k)=>{g+=R(gx-3,gy+a/gc*s-1,s*gc+6,(b-a)/gc*s+2,'z'+(k+1),6);let c=0;while(c<n){const i=a+Math.floor(rnd()*(b-a));if(!pick.has(i)){pick.add(i);c++}}})}
+  if(p===2){for(let i=4;i<30;i+=5)pick.add(i)}
+  if(p===3){g+=R(gx-3,gy-3,s*3+6,s*2+6,'z2',6);[0,1,2,6,7,8].forEach(i=>pick.add(i))}
+  for(let i=0;i<30;i++){const x=gx+(i%gc+0.5)*s,y=gy+(Math.floor(i/gc)+0.5)*s;g+=C(x,y,f1(pick.has(i)?s*0.27:s*0.17),pick.has(i)?'dor':'dmut')}
+ }
+ return g;
+});
+
+// BAR + HISTOGRAM
+fig('barfig',W=>W>=560?300:580,(W,H)=>{
+ const two=W>=560,pw=two?W/2:W,ph=two?H:H/2;let g='';
+ {const x0=36,x1=pw-14,yb=ph-36,yt=44,mx=5.2,Y=v=>yb-v/mx*(yb-yt);
+  g+=T(pw/2,22,'Bar chart: flower counts','t b');
+  for(let v=0;v<=4;v++)g+=L(x0,Y(v),x1,Y(v),'gl')+T(x0-8,Y(v)+5,v,'m','end');
+  const fl=[['Rose',3],['Lily',4],['Sunflower',2]],bw=(x1-x0)/3;
+  fl.forEach(([n,v],i)=>{const x=x0+i*bw+bw*0.2;g+=R(x,Y(v),bw*0.6,yb-Y(v),'bar')+T(x+bw*0.3,Y(v)-8,v,'t b')+T(x+bw*0.3,yb+20,n,'m')});
+  g+=L(x0,yb,x1,yb,'ax');}
+ {const ox=two?pw:0,oy=two?0:ph,ages=[10,12,14,18,24,26,30,35,36,37,40,41,42,43,50,51];
+  const x0=ox+36,x1=ox+pw-14,yb=oy+ph-36,yt=oy+44,a=10,bb=60,mx=6.6,X=x=>x0+(x-a)/(bb-a)*(x1-x0),Y=v=>yb-v/mx*(yb-yt);
+  g+=T(ox+pw/2,oy+22,'Histogram: ages in bins of 10','t b');
+  for(let v=0;v<=4;v++)g+=L(x0,Y(v),x1,Y(v),'gl')+T(x0-8,Y(v)+5,v,'m','end');
+  for(let k=0;k<5;k++){const lo=a+k*10,n=ages.filter(x=>x>=lo&&x<lo+10).length;g+=R(X(lo)+0.5,Y(n),X(lo+10)-X(lo)-1,yb-Y(n),'bar2')+T((X(lo)+X(lo+10))/2,Y(n)-8,n,'t b')}
+  const h=4.5,kde=x=>ages.reduce((s,v)=>s+phi((x-v)/h)/h,0)*10;
+  let d='';for(let i=0;i<=140;i++){const x=a+(bb-a)*i/140;d+=(i?'L':'M')+f1(X(x))+','+f1(Y(kde(x)))}g+=P(d,'cvo');
+  for(let v=10;v<=60;v+=10)g+=L(X(v),yb,X(v),yb+5,'ax')+T(X(v),yb+20,v,'m');
+  g+=L(x0,yb,x1,yb,'ax')+T(x1,Y(6.3),'PDF = smoothed histogram','o b','end');}
+ return g;
+});
+
+// MEAN / MEDIAN
+fig('mmfig',310,W=>{
+ const l=16,r=18,brk=W-r-56,x0=l+4,x1=brk-12,X=v=>v>13?W-r-14:x0+v/13*(x1-x0);let g='';
+ const row=(y0,vals,title,mn,md,mc)=>{
+  const base=y0+96;g+=T(l,y0+14,title,'t b','start');
+  g+=L(x0,base,x1,base,'ax')+L(brk+10,base,W-r,base,'ax')+T((x1+brk+10)/2,base+5,'//','m');
+  for(let v=0;v<=13;v++)g+=L(X(v),base,X(v),base+4,'ax');
+  g+=T(X(0),base+20,'0','m')+T(X(10),base+20,'10','m');
+  g+=L(X(md),base,X(md),y0+42,'mks')+T(X(md),y0+36,'median '+md,'t b');
+  const cnt={};vals.forEach(v=>{const k=cnt[v]=(cnt[v]||0)+1;g+=C(X(v),base-k*13+4,5.5,v>13?'dor':'dk')});
+  if(vals.some(v=>v>13))g+=T(X(100),base-24,'100','o b');
+  const mx=X(mn);g+=`<path d="M${f1(mx)},${f1(base+3)}l9,16h-18z" class="${mc}"/>`+T(mx,base+38,'mean '+mn,mc==='fo'?'o b':'t b');
+ };
+ row(0,[1,1,2,2,3,3,4,5,5,6],'Before: 1 1 2 2 3 3 4 5 5 6',3.2,3,'fi');
+ row(158,[1,1,2,2,3,3,4,5,5,6,100],'After adding one outlier, 100',12,3,'fo');
+ return g;
+});
+
+// VARIANCE
+fig('varfig',350,(W,H)=>{
+ const l=24,r=24,x0=l,x1=W-r,X=v=>x0+v/5*(x1-x0),sm=W<520;let g='';
+ const strip=(y0,vals,title,res)=>{const base=y0+80;g+=T(l,y0+14,title,'t b','start')+T(W-r,y0+14,res,'o b','end');
+  g+=L(x0,base,x1,base,'ax')+L(X(2),base+4,X(2),y0+24,'mk');
+  const cnt={};vals.forEach(v=>{const k=cnt[v]=(cnt[v]||0)+1,y=base-k*11+2;if(v!==2)g+=L(X(2),y,X(v),y,'dev');g+=C(X(v),y,4.5,'dk')});
+  for(let v=0;v<=5;v++)g+=L(X(v),base,X(v),base+4,'ax')+T(X(v),base+18,v,'m');};
+ strip(0,[1,1,2,2,4],'A: 1, 1, 2, 2, 4 (mean 2)','variance 1.2');
+ strip(108,[2,2,2,2,2],'B: 2, 2, 2, 2, 2 (mean 2)','variance 0');
+ const yt=228,yb=H-24,a=-5,b=5,ym=0.72,Xc=x=>x0+(x-a)/(b-a)*(x1-x0),Yc=y=>yb-y/ym*(yb-yt);
+ const pd=s=>{let d='';for(let i=0;i<=180;i++){const x=a+(b-a)*i/180;d+=(i?'L':'M')+f1(Xc(x))+','+f1(Yc(phi(x/s)/s))}return d};
+ g+=L(x0,yb,x1,yb,'ax')+P(pd(1.7),'cvo')+P(pd(0.6),'cv');
+ g+=T(Xc(0.55),Yc(0.56),sm?'small σ':'small σ: bunched near the mean','t b','start')+T(Xc(2.1),Yc(0.17),sm?'large σ':'large σ: spread out','o b','start')+T(Xc(0),yb+18,'same mean','m');
+ return g;
+});
+
+// PERCENTILE
+const P20=[2,2,3,4,5,5,6,7,8,8,8,8,9,9,9,9,10,11,11,12];
+fig('pctfig',W=>{const cols=W>=600?20:10,cs=Math.min(44,(W-16)/cols);return Math.round(26+(20/cols)*(cs+66))},W=>{
+ const cols=W>=600?20:10,cs=Math.min(44,(W-16)/cols),gx=(W-cs*cols)/2;let g='';
+ const rowY=k=>26+Math.floor((k-1)/cols)*(cs+66),cx=k=>gx+((k-1)%cols+0.5)*cs;
+ P20.forEach((v,i)=>{const k=i+1,y=rowY(k);g+=R(cx(k)-cs/2+2,y,cs-4,cs,v<10?'c1':v===10?'c2':'c0',6)+T(cx(k),y+cs/2+5,v,'nh b')+T(cx(k),y-6,k,'m')});
+ [[5.25,'25th → 5'],[15.75,'75th → 9']].forEach(([p,lab])=>{const k=Math.floor(p),x=cx(k)+(p-k)*cs,y=rowY(k)+cs+6;g+=`<path d="M${f1(x)},${f1(y)}l6,10h-12z" class="fo"/>`+T(x,y+30,'position '+p,'m')+T(x,y+48,lab,'o b')});
+ return g;
+});
+
+// BOX PLOT
+const BX=[1,2,2,3,3,4,5,5,5,6,6,6,6,7,8,8,9,27];
+fig('boxfig',272,(W,H)=>{
+ const l=14,r=14,a=-6,b=30,X=v=>l+(v-a)/(b-a)*(W-l-r);let g='';
+ const lf=-3,uf=13,q1=3,md=5,q3=7,mn=1,mxv=9,cy=142;
+ g+=L(X(lf),26,X(lf),H-42,'fen')+L(X(uf),26,X(uf),H-42,'fen');
+ g+=T(X(lf)+5,18,'lower fence −3','o','start')+T(X(uf)+5,18,'upper fence 13','o','start');
+ const cnt={};BX.forEach(v=>{const k=cnt[v]=(cnt[v]||0)+1;g+=C(X(v),88-(k-1)*8,3.4,v>uf?'dor':'dk')});
+ g+=L(X(mn),cy,X(q1),cy,'wh')+L(X(q3),cy,X(mxv),cy,'wh')+L(X(mn),cy-12,X(mn),cy+12,'wh')+L(X(mxv),cy-12,X(mxv),cy+12,'wh');
+ g+=R(X(q1),cy-20,X(q3)-X(q1),40,'box',4)+L(X(md),cy-20,X(md),cy+20,'cv');
+ g+=C(X(27),cy,6,'dor')+T(X(27)+6,cy-14,'27: outlier','o b','end');
+ g+=T(X(md),cy-28,'median 5','t b')+T(X(q1)-3,cy+38,'Q1 = 3','t','end')+T(X(q3)+3,cy+38,'Q3 = 7','t','start')+T(X(mn)-3,cy+58,'min 1','m','end')+T(X(mxv)+3,cy+58,'max 9','m','start');
+ const yb=H-42;g+=L(l,yb,W-r,yb,'ax');for(let v=-5;v<=30;v+=5)g+=L(X(v),yb,X(v),yb+5,'ax')+T(X(v),yb+21,neg(v),'m');
+ return g;
+});
+
+// EMPIRICAL RULE
+fig('empfig',W=>W<520?250:290,(W,H)=>{
+ const sm=W<520,tl=sm?['−3σ','−2σ','−σ','μ','+σ','+2σ','+3σ']:['μ−3σ','μ−2σ','μ−σ','μ','μ+σ','μ+2σ','μ+3σ'];
+ return dens({x:0,y:0,w:W,h:H},{f:phi,a:-3.8,b:3.8,mt:16,shade:[[-1,1,'e1'],[-2,-1,'e2'],[1,2,'e2'],[-3,-2,'e3'],[2,3,'e3'],[-9,-3,'so'],[3,9,'so']],ticks:[-3,-2,-1,0,1,2,3].map((v,i)=>[v,tl[i]]),
+  labels:[[-0.5,0.3,'34.1%','nh b'],[0.5,0.3,'34.1%','nh b'],[-1.5,0.1,'13.6%','nh'],[1.5,0.1,'13.6%','nh'],[-2.5,0.2,'2.1%','m'],[2.5,0.2,'2.1%','m'],[-3.42,0.11,'0.1%','o'],[3.42,0.11,'0.1%','o']]});
+});
+
+// Z RULERS (cricket)
+fig('zrfig',272,(W,H)=>{
+ const l=16,r=16,a=-3.3,b=3.3,X=z=>l+(z-a)/(b-a)*(W-l-r);let g='';
+ const rul=(y,title,mu,sd,val)=>{g+=T(l,y-34,title,'t b','start')+L(X(-3),y,X(3),y,'ax');for(let k=-3;k<=3;k++)g+=L(X(k),y-4,X(k),y+4,'ax')+T(X(k),y+20,mu+k*sd,'m');const z=(val-mu)/sd;g+=C(X(z),y,7,'dor')+T(X(z),y-13,val,'o b');return z};
+ const z1=rul(66,'2021 series: average 250, σ 10',250,10,240),z2=rul(152,'2020 series: average 260, σ 12',260,12,245);
+ const yz=H-34;g+=T(l,yz-38,'Shared z-score ruler','t b','start')+L(X(-3),yz,X(3),yz,'ax');
+ for(let k=-3;k<=3;k++)g+=L(X(k),yz-4,X(k),yz+4,'ax')+T(X(k),yz+20,k>0?'+'+k:neg(k),'m');
+ g+=L(X(z1),74,X(z1),yz,'mk')+L(X(z2),160,X(z2),yz,'mko');
+ g+=T(X(z1)+6,yz-10,'z = −1','t b','start')+T(X(z2)-6,yz-10,'z = −1.25','o b','end');
+ return g;
+});
+
+// STANDARDIZE / NORMALIZE
+fig('stdfig',W=>W>=640?250:620,(W,H)=>{
+ const feats=[['Age',[24,25,26,27],v=>v+' yrs','f1'],['Salary',[40,50,60,70],v=>v+'k','f2'],['Weight',[70,80,55,45],v=>v+' kg','f3']];
+ const wide=W>=640,pw=wide?W/3:W,ph=wide?H:H/3;let g='';
+ ['Raw: different units','Standardized: z-scores','Normalized: 0 to 1'].forEach((ttl,p)=>{
+  const ox=wide?p*pw:0,oy=wide?0:p*ph,l=ox+16,r=ox+pw-16,lx=l+60;g+=T(ox+pw/2,oy+22,ttl,'t b');
+  const lo=p===1?-2:0,hi=p===1?2:1,X=v=>lx+(v-lo)/(hi-lo)*(r-lx);
+  feats.forEach(([n,v,fmt,c],i)=>{const y=oy+58+i*44,m=mean(v),sd=Math.sqrt(mean(v.map(x=>(x-m)**2))),mn=Math.min(...v),mx=Math.max(...v);
+   g+=T(l,y+5,n,'m','start')+L(lx,y,r,y,'gl');
+   v.forEach(x=>{const pos=p===0?lx+(x-mn)/(mx-mn)*(r-lx):p===1?X((x-m)/sd):X((x-mn)/(mx-mn));g+=C(pos,y,5.5,c)});
+   if(p===0)g+=T(lx,y+20,fmt(mn),'m','start')+T(r,y+20,fmt(mx),'m','end');});
+  if(p>0){const ya=oy+ph-30;g+=L(lx,ya,r,ya,'ax');(p===1?[-2,-1,0,1,2]:[0,0.5,1]).forEach(v=>g+=L(X(v),ya,X(v),ya+5,'ax')+T(X(v),ya+20,neg(v),'m'));g+=L(X(p===1?0:0.5),oy+44,X(p===1?0:0.5),ya,'mk')}
+ });
+ return g;
+});
+
+// Z-TABLE AREAS
+fig('ztfig',W=>W>=560?260:500,(W,H)=>{
+ const two=W>=560,pw=two?W/2:W,ph=two?H:H/2,ox=two?pw:0,oy=two?0:ph;
+ let g=T(pw/2,20,'Above 4.25 (mean 4, σ 1)','t b')+dens({x:0,y:0,w:pw,h:ph},{f:nrm(4,1),a:0.4,b:7.6,mt:44,shade:[[0,4.25,'sh'],[4.25,9,'so']],marks:[{x:4.25,top:0.98,l:'4.25'}],ticks:[1,2,3,4,5,6,7],labels:[[3.35,0.3,'59.9%','nh b'],[6.4,0.55,'40.1% above','o b']]});
+ g+=T(ox+pw/2,oy+20,'IQ below 85 (mean 100, σ 15)','t b')+dens({x:ox,y:oy,w:pw,h:ph},{f:nrm(100,15),a:46,b:154,mt:44,shade:[[0,85,'so'],[85,200,'sh']],marks:[{x:85,top:0.98,l:'85'}],ticks:[55,70,85,100,115,130,145],labels:[[62,0.55,'15.9% below','o b'],[110,0.3,'84.1%','nh b']]});
+ return g;
+});
+
+// OUTLIERS
+fig('outfig',240,(W,H)=>dens({x:0,y:0,w:W,h:H},{f:phi,a:-4.4,b:4.4,mt:30,shade:[[-3,3,'sh'],[-9,-3,'so'],[3,9,'so']],marks:[{x:-3,top:0.42,l:'−3σ'},{x:3,top:0.42,l:'+3σ'}],ticks:[[0,'mean']],labels:[[0,0.3,'99.7% of normal data','nh b'],[-3.75,0.22,'outliers','o b'],[3.75,0.22,'outliers','o b']],more:(X,Yf,yb)=>[-3.7,3.45,3.95].map(z=>C(X(z),yb-6,5,'dor')).join('')}));
+
+// VENN
+fig('vennfig',260,(W,H)=>{
+ const R0=Math.min(H*0.33,W*0.24),d=R0*1.2,cy=H/2+8,c1=W/2-d/2,c2=W/2+d/2;let g='';
+ g+=C(c1,cy,f1(R0),'vq')+C(c2,cy,f1(R0),'vh');
+ g+=T(c1-R0*0.15,cy-R0-12,'Queens: 4','t b')+T(c2+R0*0.15,cy-R0-12,'Hearts: 13','t b');
+ g+=T(c1-R0*0.5,cy-4,'Q♠ Q♣','t')+T(c1-R0*0.5,cy+16,'Q♦','t');
+ g+=T(W/2,cy+6,'Q♥','hr b');
+ g+=T(c2+R0*0.5,cy-4,'12 other','t')+T(c2+R0*0.5,cy+16,'hearts','t');
+ g+=T(W/2,H-6,'4 + 13 − 1 = 16 cards out of 52','m');
+ return g;
+});
+
+// PROBABILITY TREE
+fig('treefig',310,(W,H)=>{
+ let g='';const x0=22,x1=Math.max(W*0.38,140),x2=W-96,ry=H/2;
+ const n1=[[H*0.27,'mr','R','3/5','left: 2 red, 2 green',true],[H*0.75,'mg','G','2/5','left: 3 red, 1 green',false]];
+ const lv=[[H*0.09,'mr','R, R','6/20',0,'2/4'],[H*0.41,'mg','R, G','6/20',0,'2/4'],[H*0.6,'mr','G, R','6/20',1,'3/4'],[H*0.92,'mg','G, G','2/20',1,'1/4']];
+ g+=T(x0-6,ry-22,'bag: 3 red, 2 green','t b','start');
+ n1.forEach(([y,c,,p,note,hl])=>{g+=L(x0+6,ry,x1,y,hl?'edo':'ed')+T((x0+x1)/2-4,(ry+y)/2+(y<ry?-8:18),p,hl?'o b':'t b','end')});
+ lv.forEach(([y,c,lab,p,par,pe],i)=>{const py=n1[par][0],hl=i===1;g+=L(x1,py,x2,y,hl?'edo':'ed')+T((x1+x2)/2+6,(py+y)/2+(y<py?-6:16),pe,hl?'o b':'m b','start')});
+ g+=C(x0,ry,6,'dk');
+ n1.forEach(([y,c,,,note])=>{g+=C(x1,y,9,c)+T(x1,y+(y<ry?-16:28),note,'m')});
+ lv.forEach(([y,c,lab,p],i)=>{g+=C(x2,y,7,c)+T(x2+13,y+5,`${lab}: ${p}`,i===1?'o b':'t','start')});
+ return g;
+});
+
+// TOUCHPAD
+fig('padfig',270,(W,H)=>{
+ const pw=Math.min(W-24,440),ph=Math.min(H-24,pw*0.6),px=(W-pw)/2,py=8,bh=ph*0.18;let g='';
+ g+=`<defs><radialGradient id="padg" cx="50%" cy="50%" r="62%"><stop offset="0" stop-color="#4fb3e8" stop-opacity=".95"/><stop offset=".5" stop-color="#4fb3e8" stop-opacity=".4"/><stop offset="1" stop-color="#4fb3e8" stop-opacity="0"/></radialGradient></defs>`;
+ g+=R(px,py,pw,ph,'pad',16)+`<rect x="${f1(px+2)}" y="${f1(py+2)}" width="${f1(pw-4)}" height="${f1(ph-bh-4)}" rx="14" fill="url(#padg)"/>`;
+ g+=L(px,py+ph-bh,px+pw,py+ph-bh,'ax')+L(px+pw/2,py+ph-bh,px+pw/2,py+ph,'ax');
+ const cx=px+pw/2,cy=py+(ph-bh)/2;
+ g+=`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(pw*0.22)}" ry="${f1((ph-bh)*0.28)}" fill="none" class="mk"/>`;
+ g+=T(cx,cy-2,'≈ 90 of 100','pk b')+T(cx,cy+16,'touches here','pk');
+ g+=C(px+18,py+18,5,'dor')+T(px+30,py+23,'corner: ≈ 1 in 100','o b','start');
+ g+=T(px+pw/4,py+ph-bh/2+5,'click','m')+T(px+pw*0.75,py+ph-bh/2+5,'click','m');
+ return g;
+});
+
+// COIN TEST
+fig('coinfig',W=>W<520?270:290,(W,H)=>dens({x:0,y:0,w:W,h:H},{f:nrm(50,5),a:24,b:76,mt:40,shade:[[40.2,59.8,'e1'],[0,40.2,'so'],[59.8,100,'so']],
+ marks:[{x:30,top:0.56,c:'mko'},{x:55,top:0.82,c:'mk'}],ticks:[30,40,50,60,70],
+ labels:[[29.2,0.74,'30 heads','o b','start'],[29.2,0.63,'reject H₀','o','start'],[55.6,0.94,'55 heads','t b','start'],[55.6,0.83,'keep H₀','t','start'],[50,0.24,'fair zone 95%','nh b'],[36.5,0.12,'2.5%','o'],[63.5,0.12,'2.5%','o']]}));
+
+// TAILS
+fig('tailfig',W=>W>=560?250:480,(W,H)=>{
+ const two=W>=560,pw=two?W/2:W,ph=two?H:H/2,ox=two?pw:0,oy=two?0:ph;
+ let g=T(pw/2,20,'“Different?” two tails','t b')+dens({x:0,y:0,w:pw,h:ph},{f:phi,a:-3.6,b:3.6,mt:42,shade:[[-1.96,1.96,'sh'],[-9,-1.96,'so'],[1.96,9,'so']],ticks:[[-1.96,'−1.96'],[0,'85%'],[1.96,'+1.96']],labels:[[-2.75,0.22,'2.5%','o b'],[2.75,0.22,'2.5%','o b'],[0,0.28,'95%','nh b']]});
+ g+=T(ox+pw/2,oy+20,'“Greater?” one tail','t b')+dens({x:ox,y:oy,w:pw,h:ph},{f:phi,a:-3.6,b:3.6,mt:42,shade:[[-9,1.645,'sh'],[1.645,9,'so']],ticks:[[0,'85%'],[1.645,'+1.645']],labels:[[2.6,0.22,'5%','o b'],[0,0.28,'95%','nh b']]});
+ return g;
+});
+
+// CONFIDENCE INTERVALS (simulated)
+fig('cifig',W=>W<520?330:360,(W,H)=>{
+ let s0=1;for(s0=1;s0<500;s0++){seed=s0;let miss=0;let big=false;for(let i=0;i<20;i++){const q=Math.abs(gauss());if(q>1.96)miss++;if(q>2.5)big=true}if(miss===1&&!big)break}
+ seed=s0;const zs=[];for(let i=0;i<20;i++)zs.push(gauss());
+ const l=16,r=16,top=36,bot=38,a=520-100,b=520+100,X=v=>l+(v-a)/(b-a)*(W-l-r),rh=(H-top-bot)/20;let g='';
+ g+=L(X(520),top-8,X(520),H-bot+2,'mk')+T(X(520),top-16,'true mean μ','t b');
+ zs.forEach((z,i)=>{const m=520+20*z,lo=m-39.2,hi=m+39.2,y=top+(i+0.5)*rh,bad=lo>520||hi<520;g+=L(X(lo),y,X(hi),y,bad?'cio':'ci')+C(X(m),y,3.5,bad?'dor':'dk');if(bad)g+=lo>520?T(l,y+5,'misses μ','o b','start'):T(W-r,y+5,'misses μ','o b','end')});
+ const yb=H-bot+8;g+=L(l,yb,W-r,yb,'ax');[440,480,520,560,600].forEach(v=>g+=L(X(v),yb,X(v),yb+5,'ax')+T(X(v),yb+21,v,'m'));
+ return g;
+});
+fig('ciexfig',176,W=>{
+ const l=16,r=16,a=465,b=575,X=v=>l+(v-a)/(b-a)*(W-l-r);let g='';
+ const row=(y,t1,lo,hi)=>{g+=T(l,y-18,t1,'t b','start')+L(X(lo),y,X(hi),y,'ci')+L(X(lo),y-8,X(lo),y+8,'ci')+L(X(hi),y-8,X(hi),y+8,'ci')+C(X(520),y,5,'dk')+T(X(lo),y+24,lo.toFixed(1),'m')+T(X(hi),y+24,hi.toFixed(1),'m')+T(X(520),y+24,'520','m b')};
+ row(48,'σ known (z): 520 ± 39.2',480.8,559.2);row(128,'σ unknown (t): 520 ± 33.0',487.0,553.0);
+ return g;
+});
+
+// Z-TEST
+fig('ztestfig',270,(W,H)=>dens({x:0,y:0,w:W,h:H},{f:phi,a:-4,b:4,mt:58,shade:[[-1.96,1.96,'sh'],[-9,-1.96,'so'],[1.96,9,'so']],ticks:[[-1.96,'−1.96'],[0,'0'],[1.96,'+1.96']],
+ labels:[[0,0.2,'keep H₀','nh b'],[-2.9,0.24,'reject','o b'],[2.9,0.24,'reject','o b']],
+ more:(X,Yf,yb,yt)=>A(X(0.9),yt-14,X(4)+8,yt-14,'aro')+T(X(4)+8,yt-26,'z = 14.6: far off the chart →','o b','end')}));
+
+// T vs NORMAL
+fig('tfig',260,(W,H)=>dens({x:0,y:0,w:W,h:H},{f:x=>tpdf(x,3),f2:phi,a:-4.6,b:4.6,mt:30,ticks:[[-3,'−3'],[-2,'−2'],[-1,'−1'],[0,'0'],[1,'+1'],[2,'+2'],[3,'+3']],
+ labels:[[0.5,0.99,'normal (dashed)','m','start'],[4.5,0.26,'t: fatter tails','t b','end'],[-4.5,0.26,'fatter tails','t b','start']]}));
+
+// CHI-SQUARE
+fig('chifig',W=>W>=600?290:560,(W,H)=>{
+ const two=W>=600,pw=two?W*0.56:W,ph=two?H:H/2;let g='';
+ {const l=42,r=12,x0=l,x1=pw-r,yb=ph-38,yt=70,mx=320,Y=v=>yb-v/mx*(yb-yt);
+  g+=R(l,10,13,13,'bar',2)+T(l+20,22,'observed in 2010','m','start')+R(l,34,13,13,'bexp',2)+T(l+20,46,'expected if nothing changed','m','start');
+  [0,100,200,300].forEach(v=>g+=L(x0,Y(v),x1,Y(v),'gl')+T(x0-8,Y(v)+5,v,'m','end'));
+  const cats=[['under 18',121,100],['18 to 35',288,150],['over 35',91,250]],gw=(x1-x0)/3;
+  cats.forEach(([n,o,e],i)=>{const gx=x0+i*gw,bw=gw*0.32;g+=R(gx+gw*0.15,Y(o),bw,yb-Y(o),'bar')+T(gx+gw*0.15+bw/2,Y(o)-7,o,'t b')+R(gx+gw*0.53,Y(e),bw,yb-Y(e),'bexp')+T(gx+gw*0.53+bw/2,Y(e)-7,e,'m');g+=T(gx+gw/2,yb+20,n,'m')});
+  g+=L(x0,yb,x1,yb,'ax');}
+ {const ox=two?pw:0,oy=two?0:ph,ww=two?W-pw:W;
+  g+=T(ox+ww/2,oy+22,'χ² curve, 2 degrees of freedom','t b')+dens({x:ox,y:oy,w:ww,h:ph},{f:x=>x<0?0:0.5*Math.exp(-x/2),a:0,b:12,mt:66,ml:16,shade:[[5.99,99,'so']],marks:[{x:5.99,top:0.55,l:'5.99'}],ticks:[0,4,8,12],labels:[[8.2,0.18,'5%: reject','o b']],
+   more:(X,Yf,yb,yt)=>A(X(6.6),yt-16,X(12)+6,yt-16,'aro')+T(X(12)+6,yt-26,'χ² = 232.5 →','o b','end')});}
+ return g;
+});
+
+// P-VALUE
+const zb=1.5/(3.9/6),ptail=1-Phi(zb);
+fig('pfig',280,(W,H)=>dens({x:0,y:0,w:W,h:H},{f:phi,a:-4,b:4,mt:44,shade:[[-zb,zb,'sh'],[-9,-zb,'so'],[zb,9,'so']],marks:[{x:-1.96,top:0.78,l:'−1.96',c:'mk',tc:'m'},{x:1.96,top:0.78,l:'+1.96',c:'mk',tc:'m'}],ticks:[[-zb,'−2.31'],[0,'0'],[zb,'+2.31']],
+ labels:[[0,0.22,'p ≈ '+(2*ptail).toFixed(3),'nh b'],[-3.2,0.2,(ptail*100).toFixed(2)+'%','o b'],[3.2,0.2,(ptail*100).toFixed(2)+'%','o b']],
+ more:(X,Yf,yb,yt)=>T(X(0),yt-22,'dashed: α boundary ±1.96','m')}));
+
+// COVARIANCE
+fig('covfig',W=>W>=560?250:660,(W,H)=>{
+ const three=W>=560,pw=three?W/3:W,ph=three?H:H/3;let g='';
+ [['Positive','weight →','height',1],['Negative','study hours →','play hours',-1],['No pattern','x →','y',0]].forEach(([nm,xl,yl,s],p)=>{
+  seed=21+p*13;const ox=three?p*pw:0,oy=three?0:p*ph,pts=[];
+  for(let i=0;i<28;i++){const x=0.05+rnd()*0.9,y=s===0?0.08+rnd()*0.84:0.5+s*(x-0.5)*0.8+gauss()*0.07;pts.push([x,Math.min(0.97,Math.max(0.03,y))])}
+  const r=pearson(pts.map(q=>q[0]),pts.map(q=>q[1]));
+  const l=ox+22,rr=ox+pw-14,t=oy+58,bb=oy+ph-32,X=v=>l+v*(rr-l),Y=v=>bb-v*(bb-t);
+  g+=T(ox+pw/2,oy+20,`${nm}: cov ${s>0?'&gt;':s<0?'&lt;':'≈'} 0`,'t b')+T(ox+pw/2,oy+38,'r = '+(r<0?'−':'')+Math.abs(r).toFixed(2),s===0?'m':'o b');
+  g+=L(l,bb,rr,bb,'ax')+L(l,bb,l,t,'ax')+T(rr,bb+18,xl,'m','end')+T(l+4,t+2,yl,'m','start');
+  pts.forEach(q=>g+=C(X(q[0]),Y(q[1]),4,'dsk'));
+ });
+ return g;
+});
+
+// PEARSON vs SPEARMAN
+const SX=[1,2,3,4,5,6,7,8,9,10,11,12],SY=SX.map(x=>Math.exp(0.45*x)),PR=pearson(SX,SY),SR=pearson(ranks(SX),ranks(SY));
+fig('spfig',300,(W,H)=>{
+ const l=30,r=16,t=64,b=34,mx=230,X=x=>l+(x-0.5)/12*(W-l-r),Y=y=>H-b-y/mx*(H-t-b);let g='';
+ g+=T(l,20,'Pearson r = '+PR.toFixed(2),'t b','start')+T(l,42,'Spearman ρ = '+SR.toFixed(2),'o b','start');
+ g+=L(l,H-b,W-r,H-b,'ax')+L(l,H-b,l,t-6,'ax');
+ const mxx=mean(SX),myy=mean(SY);let c=0,v=0;SX.forEach((x,i)=>{c+=(x-mxx)*(SY[i]-myy);v+=(x-mxx)**2});const sl=c/v,ic=myy-sl*mxx;
+ const xa=Math.max(0.6,(0-ic)/sl);g+=L(X(xa),Y(ic+sl*xa),X(12.3),Y(Math.min(mx,ic+sl*12.3)),'cv2');
+ g+=T(X(12.3)-4,Y(Math.min(mx,ic+sl*12.3))+20,'straight-line fit','m','end');
+ SX.forEach((x,i)=>g+=C(X(x),Y(SY[i]),5,'dor'));
+ [1,4,8,12].forEach(x=>g+=T(X(x),H-b+18,x,'m'));
+ return g;
+});
+
+// CLT
+fig('cltfig',W=>W>=600?270:520,(W,H)=>{
+ const two=W>=600,pw=two?W/2:W,ph=two?H:H/2;let g='';seed=77;
+ const pop=[];for(let i=0;i<4000;i++)pop.push(-Math.log(1-rnd()));
+ const means=[];for(let k=0;k<1500;k++){let s=0;for(let i=0;i<30;i++)s+=-Math.log(1-rnd());means.push(s/30)}
+ const hist=(bx,data,a,b,nb,title,col,curve)=>{const l=bx.x+14,r=bx.x+bx.w-14,t=bx.y+44,bb=bx.y+bx.h-34,w=(b-a)/nb,cnt=new Array(nb).fill(0);data.forEach(v=>{const k=Math.floor((v-a)/w);if(k>=0&&k<nb)cnt[k]++});
+  const mx=Math.max(...cnt)*1.1,X=v=>l+(v-a)/(b-a)*(r-l),Y=c=>bb-c/mx*(bb-t);let s=T(bx.x+bx.w/2,bx.y+22,title,'t b');
+  cnt.forEach((c,k)=>s+=R(X(a+k*w)+0.5,Y(c),X(a+(k+1)*w)-X(a+k*w)-1,bb-Y(c),col));
+  if(curve){let d='';for(let i=0;i<=120;i++){const x=a+(b-a)*i/120;d+=(i?'L':'M')+f1(X(x))+','+f1(Y(curve(x)*data.length*w))}s+=P(d,'cv')}
+  s+=L(l,bb,r,bb,'ax');return [s,X,bb]};
+ const [s1,X1,b1]=hist({x:0,y:0,w:pw,h:ph},pop,0,6,24,'Population: lopsided','bar2');
+ g+=s1;[0,2,4,6].forEach(v=>g+=T(X1(v),b1+20,v,'m'));
+ const ox=two?pw:0,oy=two?0:ph;
+ const [s2,X2,b2]=hist({x:ox,y:oy,w:pw,h:ph},means,0.4,1.6,24,'Means of samples (n = 30)','bar',nrm(1,1/Math.sqrt(30)));
+ g+=s2;[0.5,1,1.5].forEach(v=>g+=T(X2(v),b2+20,v,'m'));
+ return g;
+});
+
+// SHAPE CARDS
+const BX0=W=>({x:0,y:0,w:W,h:200});
+fig('dbern',200,W=>bars({x:W*0.15,y:0,w:W*0.7,h:200},[0.7,0.3],['0: tails','1: heads'],{max:0.85,vl:v=>v.toFixed(1),hl:i=>i===1,gap:0.45}));
+fig('dbin',200,W=>bars(BX0(W),Array.from({length:11},(_,k)=>choose(10,k)/1024),Array.from({length:11},(_,k)=>k%5===0?k:''),{hl:k=>k===5,vl:(v,k)=>k===5?v.toFixed(2):''}));
+fig('dlog',200,W=>dens(BX0(W),{f:x=>x<=0?0:Math.exp(-(Math.log(x)**2)/(2*0.36))/(x*0.6*2.5066282746),a:0.01,b:5,mt:16,shade:[[0,9,'sh']],ticks:[1,2,3,4],labels:[[3.4,0.3,'long right tail','o b']]}));
+fig('dpar',200,W=>{const al=1.16;let g=dens({x:0,y:0,w:W,h:116},{f:x=>x<1?0:al/x**(al+1),a:1,b:6,mt:10,mb:14,shade:[[1,9,'sh']]});
+ const l=60,r=W-12,bw=r-l,row=(y,lab,s,first)=>{g+=T(l-8,y+14,lab,'m','end')+R(l,y,bw*s,20,first?'baro':'bar2',3)+R(l+bw*s,y,bw*(1-s),20,first?'bar2':'baro',3)+T(l+bw*s/2,y+15,Math.round(s*100)+'%','nh b')+T(l+bw*s+bw*(1-s)/2,y+15,Math.round((1-s)*100)+'%','nh b')};
+ row(130,'people',0.2,true);row(162,'wealth',0.8,false);return g});
+fig('dpoi',200,W=>{const lam=3,v=[];let f=1;for(let k=0;k<=10;k++){if(k)f*=k;v.push(Math.exp(-lam)*lam**k/f)}return bars(BX0(W),v,v.map((_,k)=>k%2===0?k:''),{hl:k=>k===2||k===3})});
+fig('dqq',200,W=>{
+ seed=99;const n=40,inv=p=>{let lo=-8,hi=8;for(let i=0;i<60;i++){const m=(lo+hi)/2;if(Phi(m)<p)lo=m;else hi=m}return (lo+hi)/2};
+ const th=Array.from({length:n},(_,i)=>inv((i+0.5)/n)),nz=Array.from({length:n},gauss).sort((p,q)=>p-q);
+ const ex=Array.from({length:n},()=>-Math.log(1-rnd())).sort((p,q)=>p-q),em=mean(ex),es=Math.sqrt(mean(ex.map(x=>(x-em)**2))),ez=ex.map(x=>(x-em)/es);
+ const l=30,r=W-12,t=12,b=200-30,X=v=>l+(v+2.6)/5.2*(r-l),Y=v=>b-(v+2.6)/5.2*(b-t),cl=v=>Math.max(-2.6,Math.min(2.6,v));let g='';
+ g+=L(l,b,r,b,'ax')+L(l,b,l,t,'ax')+L(X(-2.6),Y(-2.6),X(2.6),Y(2.6),'cv2')+T(r,b+18,'normal quantiles','m','end');
+ th.forEach((q,i)=>{g+=C(X(q),Y(cl(nz[i])),3.2,'dsk')+C(X(q),Y(cl(ez[i])),3.2,'dor')});
+ return g;
+});
+
+// copy buttons
+document.querySelectorAll('.code').forEach(c=>{const b=c.querySelector('button'),pre=c.querySelector('pre');if(!b||!pre)return;
+ b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}catch(e){const rg=document.createRange();rg.selectNodeContents(pre);const sel=getSelection();sel.removeAllRanges();sel.addRange(rg);b.textContent='Selected: press Ctrl+C'}setTimeout(()=>{b.textContent='Copy'},2200)})});
+}
+</script>
+</body>
+</html>
